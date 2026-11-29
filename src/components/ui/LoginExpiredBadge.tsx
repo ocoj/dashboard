@@ -1,6 +1,6 @@
 import Badge from "@components/Badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/Tooltip";
-import { AlertTriangle } from "lucide-react";
+import { Clock } from "lucide-react";
 import { TransText } from "@/i18n/trans-text";
 
 type Props = {
@@ -10,8 +10,8 @@ export default function LoginExpiredBadge({ loginExpired }: Props) {
   return loginExpired ? (
     <Tooltip delayDuration={1}>
       <TooltipTrigger>
-        <Badge variant={"red"} className={"px-2"}>
-          <AlertTriangle size={12} />
+        <Badge variant={"yellow"} className={"px-2"}>
+          <Clock size={12} />
           <TransText>Login required</TransText>
         </Badge>
       </TooltipTrigger>

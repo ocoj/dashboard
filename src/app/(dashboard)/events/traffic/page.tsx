@@ -6,6 +6,7 @@ import { RestrictedAccess } from "@components/ui/RestrictedAccess";
 import { usePortalElement } from "@hooks/usePortalElement";
 import dayjs from "dayjs";
 import { ExternalLinkIcon } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import React, { useMemo } from "react";
 import { useIsFeatureLocked } from "@/cloud/cloud-hooks/useIsFeatureLocked";
 import { TRAFFIC_EVENTS_DOC_LINK } from "@/cloud/traffic-events/TrafficEventSetting";
@@ -22,6 +23,7 @@ import { TransText } from "@/i18n/trans-text";
 import zhMap from "@/i18n/zh-map";
 
 export default function NetworkTrafficPage() {
+  const linkedSearch = useSearchParams().get("search") ?? "";
   const account = useAccount();
   const { permission } = usePermissions();
   const { ref: headingRef, portalTarget } =
@@ -71,9 +73,11 @@ export default function NetworkTrafficPage() {
           <EventStreamingCard />
           <PeersProvider>
             <ServerPaginationProvider
+              key={linkedSearch}
               url={"/events/network-traffic"}
               defaultPageSize={10}
               defaultFilters={defaultFilters}
+              initialSearch={linkedSearch}
               enabled={!isTrafficEventsLocked}
             >
               <TrafficEventsTable

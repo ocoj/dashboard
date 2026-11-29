@@ -53,7 +53,7 @@ export const DistributorNavigation = () => {
       />
 
       <SidebarItem
-        icon={<MSPIcon size={17} />}
+        icon={<MSPIcon size={16} />}
         visible={isOwnerOrAdmin}
         label={zhMap["Customers"] || "Customers"}
         href={"/customers"}
