@@ -3,6 +3,7 @@
 import { cn } from "@utils/helpers";
 import { ArrowUp, Check, X } from "lucide-react";
 import { useState } from "react";
+import { useLocalize } from "@/i18n/use-localize";
 import { useArmingDelay } from "@/modules/assistant/chat/useArmingDelay";
 
 // Strict: anything with a word in it returns null, so it is sent as written.
@@ -64,6 +65,8 @@ export function AssistantQuestionCard({
     );
   };
 
+  const localize = useLocalize();
+
   return (
     <div className="mb-3 rounded-2xl border border-nb-gray-700 bg-nb-gray-900 px-4 pb-2.5 pt-3.5">
       <div className="flex items-start gap-2">
@@ -73,8 +76,8 @@ export function AssistantQuestionCard({
         <button
           type="button"
           onClick={() => isArmed() && onDismiss()}
-          aria-label="Dismiss"
-          title="Dismiss"
+          aria-label={localize("Dismiss")}
+          title={localize("Dismiss")}
           className="-mr-1.5 -mt-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-nb-gray-300 transition-colors hover:bg-nb-gray-800 hover:text-nb-gray-100"
         >
           <X size={15} />
@@ -138,7 +141,7 @@ export function AssistantQuestionCard({
 
           <button
             type="button"
-            aria-label="Send"
+            aria-label={localize("Send")}
             disabled={picked.length === 0}
             onClick={() => isArmed() && onAnswer(picked)}
             className={cn(

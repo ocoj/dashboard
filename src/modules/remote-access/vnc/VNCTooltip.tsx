@@ -1,5 +1,6 @@
 import FullTooltip from "@components/FullTooltip";
 import * as React from "react";
+import { TransText } from "@/i18n/trans-text";
 
 type Props = {
   isOnline?: boolean;
@@ -35,22 +36,32 @@ export const VNCTooltip = ({
         <div className={"max-w-xs text-xs flex flex-col gap-2"}>
           {!hasPermission ? (
             <div>
-              You do not have permission to launch a VNC session. Please contact
-              your administrator.
+              <TransText>
+                You do not have permission to launch a VNC session. Please
+                contact your administrator.
+              </TransText>
             </div>
           ) : !isOnline ? (
-            <div>This peer is offline and cannot be accessed via VNC.</div>
+            <div>
+              <TransText>
+                This peer is offline and cannot be accessed via VNC.
+              </TransText>
+            </div>
           ) : !isNetBirdVNCSupported ? (
             <div>
-              NetBird&apos;s VNC server is not available on this operating
-              system. An external server can still be used.
+              <TransText>
+                NetBird&apos;s VNC server is not available on this operating
+                system. An external server can still be used.
+              </TransText>
             </div>
           ) : (
             <div>
-              NetBird&apos;s VNC server is not enabled on this peer. Enable it
-              with{" "}
-              <span className="font-mono">netbird up --allow-server-vnc</span>,
-              or use an external server.
+              <TransText>
+                NetBird&apos;s VNC server is not enabled on this peer. Enable it
+                with
+              </TransText>{" "}
+              <span className="font-mono">netbird up --allow-server-vnc</span>
+              <TransText>, or use an external server.</TransText>
             </div>
           )}
         </div>

@@ -2,6 +2,7 @@
 
 import { AssistantRuntimeProvider, useAuiState } from "@assistant-ui/react";
 import { cn } from "@utils/helpers";
+import { useLocalize } from "@/i18n/use-localize";
 import { useGuardedRouter } from "@utils/navigation-guard";
 import { PanelLeft, PanelRight, Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -105,13 +106,14 @@ function PanelButton({
 }
 
 function NewChatButton({ onNewChat }: Readonly<{ onNewChat: () => void }>) {
+  const localize = useLocalize();
   const { newChat } = useAssistant();
   const empty = useAuiState((s) => s.thread.isEmpty);
   if (empty) return null;
 
   return (
     <PanelButton
-      label="New Chat"
+      label={localize("New chat")}
       onClick={() => {
         newChat();
         onNewChat();
@@ -160,6 +162,8 @@ export function AssistantChatPanel() {
     return () => cancelAnimationFrame(frame);
   }, [open]);
 
+  const localize = useLocalize();
+
   if (!available || !headers) return null;
 
   return (
@@ -167,7 +171,7 @@ export function AssistantChatPanel() {
       ref={panelRef}
       // Read by the dashboard's modals.
       data-assistant-panel={open ? "open" : "closed"}
-      aria-label="NetBird Assistant"
+      aria-label={localize("NetBird Assistant")}
       aria-hidden={!open}
       // The panel stays mounted, so without inert it stays in the tab order while hidden.
       inert={open ? undefined : true}
@@ -206,7 +210,7 @@ export function AssistantChatPanel() {
                 paddingTop: CHAT_PAD.top,
               }}
             >
-              <PanelButton label="Close assistant" onClick={() => setOpen(false)}>
+              <PanelButton label={localize("Close assistant")} onClick={() => setOpen(false)}>
                 {PANEL_ON_LEFT ? (
                   <PanelLeft size={17} />
                 ) : (
@@ -215,7 +219,7 @@ export function AssistantChatPanel() {
               </PanelButton>
 
               <span className="min-w-0 truncate text-sm font-medium text-nb-gray-100">
-                Assistant
+                {localize("Assistant")}
               </span>
 
               <div className="ml-auto flex shrink-0 items-center gap-1">

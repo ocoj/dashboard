@@ -106,6 +106,11 @@ const RULES: Rule[] = [
   [new RegExp(String.raw`^(.+) Record (.+)$`), (m) => `${m[1]} 记录 ${m[2]}`],
   [new RegExp(String.raw`^(Enabling|Disabling|Updating|Creating) (.+)$`),
     (m) => `正在${m[1] === "Enabling" ? "启用" : m[1] === "Disabling" ? "禁用" : m[1] === "Updating" ? "更新" : "创建"} ${m[2]}`],
+
+  // ---------- 助手 / 远程访问：运行时拼接 ----------
+  [new RegExp(String.raw`^Connect to (.+) via VNC$`), (m) => `通过 VNC 连接到 ${m[1]}`],
+  [new RegExp(String.raw`^(.+) on port (\d+)$`), (m) => `${m[1]}，端口 ${m[2]}`],
+
 ];
 
 /** 句中实体（动态名称前后常见的英文短语） */

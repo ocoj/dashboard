@@ -132,9 +132,9 @@ export const SSHCredentialsModal = ({ open, onOpenChange, peer }: Props) => {
             </div>
           </div>
           <div>
-            <Label>IP Version</Label>
+            <Label><TransText>IP Version</TransText></Label>
             <HelpText>
-              The IP version used to connect to the remote host.
+              <TransText>The IP version used to connect to the remote host.</TransText>
             </HelpText>
             <IPVersionSelect
               value={ipVersion}

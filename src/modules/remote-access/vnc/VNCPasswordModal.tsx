@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@components/Button";
 import { Callout } from "@components/Callout";
 import HelpText from "@components/HelpText";
@@ -9,6 +11,9 @@ import Separator from "@components/Separator";
 import { KeyRoundIcon } from "lucide-react";
 import * as React from "react";
 import { useState } from "react";
+import { TransText } from "@/i18n/trans-text";
+import zhMap from "@/i18n/zh-map";
+import { useLocalize } from "@/i18n/use-localize";
 
 type Props = {
   open: boolean;
@@ -43,6 +48,7 @@ export const VNCPasswordModal = ({
   onSubmit,
   onCancel,
 }: Props) => {
+  const localize = useLocalize();
   const [password, setPassword] = useState("");
   const [stale, setStale] = useState(false);
 
@@ -59,8 +65,8 @@ export const VNCPasswordModal = ({
       <ModalContent maxWidthClass={"max-w-lg"} showClose={false}>
         <ModalHeader
           icon={<KeyRoundIcon className={"text-netbird"} size={18} />}
-          title={"VNC Password"}
-          description={`${peerName} on port ${port}`}
+          title={localize("VNC Password")}
+          description={localize(`${peerName} on port ${port}`)}
           color={"netbird"}
         />
         <Separator />
@@ -74,25 +80,27 @@ export const VNCPasswordModal = ({
         >
           {rejected && !stale && (
             <Callout variant={"error"}>
-              The server rejected that password.
+              <TransText>The server rejected that password.</TransText>
             </Callout>
           )}
 
           {stale && (
             <Callout variant={"warning"}>
-              The server stopped waiting. Reconnect to try again.
+              <TransText>The server stopped waiting. Reconnect to try again.</TransText>
             </Callout>
           )}
 
           <div>
-            <Label>Password</Label>
+            <Label><TransText>Password</TransText></Label>
             <HelpText>
-              The external VNC server is asking for a password. It is set on
-              the server, not your NetBird account.
+              <TransText>
+                The external VNC server is asking for a password. It is set on
+                the server, not your NetBird account.
+              </TransText>
             </HelpText>
             <Input
               value={password}
-              placeholder={"Enter password"}
+              placeholder={zhMap["Enter password"] || "Enter password"}
               type={"password"}
               onChange={(e) => setPassword(e.target.value)}
               name="password"
@@ -108,14 +116,14 @@ export const VNCPasswordModal = ({
         <ModalFooter className={"items-center"}>
           <div className={"flex gap-3 w-full justify-end"}>
             <Button variant={"secondary"} onClick={onCancel}>
-              Cancel
+              <TransText>Cancel</TransText>
             </Button>
             <Button
               variant={"primary"}
               disabled={stale}
               onClick={submit}
             >
-              Connect
+              <TransText>Connect</TransText>
             </Button>
           </div>
         </ModalFooter>

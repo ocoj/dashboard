@@ -2,12 +2,18 @@
 
 import Button from "@components/Button";
 import { cn } from "@utils/helpers";
+import { useLocalize } from "@/i18n/use-localize";
 import { MessageCircleQuestion, ShieldQuestion } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { asJson, ToolPayload } from "@/modules/assistant/chat/AssistantToolActivity";
 import { useArmingDelay } from "@/modules/assistant/chat/useArmingDelay";
 import { acceptsFreeText, type PendingInputRequest } from "@/modules/assistant/hooks/useBrowserToolLoop";
 import { toolLabel } from "@/modules/assistant/lib/tools";
+
+function localizeTitle(title: string, localize: <T>(v: T) => T): string {
+  if (!title.endsWith("?")) return localize(title);
+  return `${localize(title.slice(0, -1))}？`;
+}
 
 function approvalTitle(request: PendingInputRequest): string {
   if (request.kind !== "tool-approval" || !request.toolName)
@@ -117,6 +123,7 @@ export function AssistantApprovalCard({
   // On the length limit, New chat takes the affirmative's place and Stop is the refusal.
   const newChat = request.kind === "session-limit" ? onNewChat : undefined;
   const isToolApproval = request.kind === "tool-approval";
+  const localize = useLocalize();
   const approvalPair = isToolApproval ? approvalPairOf(request.options) : null;
 
   let affirmative: Option | undefined;
@@ -132,7 +139,7 @@ export function AssistantApprovalCard({
 
   const labelOf = (option: Option): string => {
     if (!approvalPair) return option.label;
-    return option === affirmative ? "Allow Once" : "Deny";
+    return localize(option === affirmative ? "Allow Once" : "Deny");
   };
 
   const ordered = [
@@ -187,7 +194,7 @@ export function AssistantApprovalCard({
     <div
       ref={cardRef}
       role="alertdialog"
-      aria-label={approvalTitle(request)}
+      aria-label={localizeTitle(approvalTitle(request), localize)}
       aria-describedby={describedBy}
       tabIndex={-1}
       onKeyDown={onKeyDown}
@@ -211,12 +218,14 @@ export function AssistantApprovalCard({
         )}
         <div className="min-w-0 flex-1">
           <p className="text-chat font-normal text-nb-gray-100">
-            {approvalTitle(request)}
+            {localizeTitle(approvalTitle(request), localize)}
           </p>
           <p id={explanationId} className="mt-1 text-xs text-nb-gray-400">
-            {request.kind === "session-limit"
-              ? "New chat starts fresh. Stop ends this answer and keeps this chat here to read."
-              : "The assistant is waiting for you. Nothing else it has been asked will run until you answer."}
+            {localize(
+              request.kind === "session-limit"
+                ? "New chat starts fresh. Stop ends this answer and keeps this chat here to read."
+                : "The assistant is waiting for you. Nothing else it has been asked will run until you answer.",
+            )}
           </p>
         </div>
         {queued > 1 && (
@@ -224,7 +233,7 @@ export function AssistantApprovalCard({
             id={queueId}
             className="shrink-0 text-xs tabular-nums text-nb-gray-400"
           >
-            1 of {queued}
+            {localize("1 of")} {queued}
           </span>
         )}
       </div>
@@ -234,7 +243,7 @@ export function AssistantApprovalCard({
           id={payloadId}
           className="mt-3 overflow-hidden rounded-lg border border-nb-gray-800 bg-nb-gray-940"
         >
-          <ToolPayload title="Request" showHidden>
+          <ToolPayload title={localize("Request")} showHidden>
             {payload}
           </ToolPayload>
         </div>
@@ -267,7 +276,7 @@ export function AssistantApprovalCard({
             onClick={() => canAct() && newChat()}
             className="!py-1.5 gap-2"
           >
-            New chat
+            {localize("New chat")}
           </Button>
         )}
         {stop && (
@@ -277,7 +286,7 @@ export function AssistantApprovalCard({
             onClick={() => canAct() && stop()}
             className="!py-1.5 gap-2"
           >
-            Stop
+            {localize("Stop")}
           </Button>
         )}
       </div>

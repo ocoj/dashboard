@@ -5,8 +5,6 @@ import InlineLink from "@components/InlineLink";
 import { Input } from "@components/Input";
 import { Label } from "@components/Label";
 import { TransText } from "@/i18n/trans-text";
-import * as React from "react";
-import { useCallback, useMemo, useState } from "react";
 import { Modal, ModalContent, ModalFooter } from "@components/modal/Modal";
 import ModalHeader from "@components/modal/ModalHeader";
 import Paragraph from "@components/Paragraph";
@@ -33,7 +31,6 @@ import {
   RDP_DOCS_LINK,
   RDPCredentials,
 } from "@/modules/remote-access/rdp/useRemoteDesktop";
-import { IconLoader2 } from "@tabler/icons-react";
 import zhMap from "@/i18n/zh-map";
 
 type Props = {
@@ -211,9 +208,9 @@ export const RDPCredentialsModal = ({
             />
           </div>
           <div>
-            <Label>IP Version</Label>
+            <Label><TransText>IP Version</TransText></Label>
             <HelpText>
-              The IP version used to connect to the remote host.
+              <TransText>The IP version used to connect to the remote host.</TransText>
             </HelpText>
             <IPVersionSelect
               value={ipVersion}

@@ -168,7 +168,7 @@ const PickerContent = ({
               Connecting to a network needs something inside it to connect to.
             </TransText>{" "}
             <TransText>Add a resource to</TransText>{" "}
-            {network?.name ?? zhMap["this network"] || "this network"}{" "}
+            {network?.name ?? (zhMap["this network"] || "this network")}{" "}
             <TransText>first, then pick it here as the destination.</TransText>
           </Callout>
         ) : (

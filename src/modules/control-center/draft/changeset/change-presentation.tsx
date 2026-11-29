@@ -18,6 +18,7 @@ import {
   WorkflowIcon,
 } from "lucide-react";
 import React from "react";
+import { TransText } from "@/i18n/trans-text";
 import { AssistantIcon } from "@/assets/icons/AssistantIcon";
 import {
   ChangeKind,
@@ -189,7 +190,7 @@ export const AssistantBadge = () => (
     )}
   >
     <AssistantIcon size={11} />
-    Assistant
+    <TransText>Assistant</TransText>
   </span>
 );
 

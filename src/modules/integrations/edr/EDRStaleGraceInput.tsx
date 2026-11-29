@@ -7,6 +7,8 @@ import Separator from "@components/Separator";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { cn } from "@utils/helpers";
 import { HourglassIcon } from "lucide-react";
+import { TransText } from "@/i18n/trans-text";
+import zhMap from "@/i18n/zh-map";
 
 export const DEFAULT_STALE_GRACE = 30;
 const MAX_STALE_GRACE = 240;
@@ -49,35 +51,36 @@ export const EDRStaleGraceInput = ({
       label={
         <>
           <HourglassIcon size={14} />
-          Grace Period
+          <TransText>Grace Period</TransText>
         </>
       }
       helpText={
         <>
-          Keep approved devices connected after a long absence, until they check
-          in with {name} again or the duration runs out.
+          <TransText>Keep approved devices connected after a long absence, until they check in with</TransText>{" "}
+          {name} <TransText>again or the duration runs out.</TransText>
         </>
       }
     >
       <div className={"flex flex-row gap-3 w-full justify-between"}>
         <div>
-          <Label htmlFor={"stale-grace"}>Duration</Label>
+          <Label htmlFor={"stale-grace"}><TransText>Duration</TransText></Label>
           <FullTooltip
             interactive={false}
             content={
               <div className={"max-w-xs text-xs"}>
-                Example: This property is set to {DEFAULT_STALE_GRACE} minutes.
-                Jane&apos;s laptop was off for a week, so its last check-in in{" "}
-                {name} is too old. It keeps network access for up to{" "}
-                {DEFAULT_STALE_GRACE} minutes after it comes back online, while
-                it checks in with {name} again.
+                <TransText>Example: This property is set to</TransText>{" "}
+                {DEFAULT_STALE_GRACE} <TransText>minutes.</TransText>
+                <TransText>Jane&apos;s laptop was off for a week, so its last check-in in</TransText>{" "}
+                {name} <TransText>is too old. It keeps network access for up to</TransText>{" "}
+                {DEFAULT_STALE_GRACE} <TransText>minutes after it comes back online, while it checks in with</TransText>{" "}
+                {name} <TransText>again.</TransText>
               </div>
             }
           >
             <HelpText className={"max-w-sm"} margin={false}>
-              How long a returning device keeps network{" "}
+              <TransText>How long a returning device keeps network</TransText>{" "}
               <span className={"whitespace-nowrap"}>
-                access.
+                <TransText>access.</TransText>
                 <IconInfoCircle
                   size={14}
                   className={"relative inline ml-1 -top-[1px]"}
@@ -98,11 +101,12 @@ export const EDRStaleGraceInput = ({
           error={
             isValidStaleGrace(enabled, value)
               ? undefined
-              : `Must be a whole number between 1 and ${MAX_STALE_GRACE}`
+              : zhMap[`Must be a whole number between 1 and ${MAX_STALE_GRACE}`] ||
+                `Must be a whole number between 1 and ${MAX_STALE_GRACE}`
           }
           errorTooltip={true}
           onChange={(e) => onChange(e.target.value)}
-          customSuffix={"Minutes"}
+          customSuffix={zhMap["Minutes"] || "Minutes"}
         />
       </div>
 
@@ -111,11 +115,11 @@ export const EDRStaleGraceInput = ({
         className={"mt-5"}
         value={newPeers}
         onChange={onNewPeersChange}
-        label={"Include new peers"}
+        label={zhMap["Include new peers"] || "Include new peers"}
         helpText={
           <>
-            Keep new peers connected while they aren&apos;t in {name} yet or
-            haven&apos;t checked in recently.
+            <TransText>Keep new peers connected while they aren&apos;t in</TransText>{" "}
+            {name} <TransText>yet or haven&apos;t checked in recently.</TransText>
           </>
         }
       />

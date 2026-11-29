@@ -10,6 +10,8 @@ import {
   useAuiState,
 } from "@assistant-ui/react";
 import Paragraph from "@components/Paragraph";
+import { TransText } from "@/i18n/trans-text";
+import { useLocalize } from "@/i18n/use-localize";
 import { cn } from "@utils/helpers";
 import { ArrowDown, ArrowUp, Cable, Check, ChevronRight, Copy, History, PenLine, RotateCw, ShieldCheck, Square } from "lucide-react";
 import Image from "next/image";
@@ -103,6 +105,7 @@ function CopyAction() {
       s.message.role === "assistant" && s.message.status.type === "running",
   );
   const [, copyToClipboard, copied] = useCopyToClipboard(text);
+  const localize = useLocalize();
 
   if (!text || running) {
     return <div className="h-7 w-7" aria-hidden />;
@@ -111,9 +114,9 @@ function CopyAction() {
   return (
     <button
       type="button"
-      aria-label="Copy answer"
-      title="Copy"
-      onClick={() => copyToClipboard("The answer has been copied.")}
+      aria-label={localize("Copy answer")}
+      title={localize("Copy")}
+      onClick={() => copyToClipboard(localize("The answer has been copied."))}
       className={actionClass}
     >
       {copied ? (
@@ -143,6 +146,7 @@ function StepsPanel({
   children: React.ReactNode;
 }>) {
   const turnActive = useContext(TurnActiveContext);
+  const localize = useLocalize();
   const [open, setOpen] = useState(false);
 
   // Stays expanded until the turn ends: `running` drops at every round
@@ -172,7 +176,9 @@ function StepsPanel({
           size={13}
           className={cn("shrink-0 transition-transform", open && "rotate-90")}
         />
-        {open ? "Hide steps" : `Show ${count} steps`}
+        {open
+          ? localize("Hide steps")
+          : `${localize("Show")} ${count} ${localize("steps")}`}
       </button>
       {open && <div className="pl-1">{children}</div>}
     </div>
@@ -229,7 +235,7 @@ function AssistantMessage() {
         <MessagePrimitive.Error>
           <ActionBarPrimitive.Reload className="mt-4 flex items-center gap-1.5 rounded-md border border-nb-gray-800 px-2 py-1 text-xs text-nb-gray-300 transition-colors hover:border-nb-gray-700 hover:text-nb-gray-100 disabled:opacity-40">
             <RotateCw size={12} />
-            Try again
+            <TransText>Try again</TransText>
           </ActionBarPrimitive.Reload>
         </MessagePrimitive.Error>
 
@@ -284,12 +290,12 @@ function WorkingIndicator({ status }: Readonly<{ status: string | null }>) {
   );
 }
 
-function timeOfDayGreeting(): string {
+function timeOfDayGreeting(localize: <T>(v: T) => T): string {
   const hour = new Date().getHours();
-  if (hour < 5) return "Still up";
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
+  if (hour < 5) return localize("Still up") as string;
+  if (hour < 12) return localize("Good morning") as string;
+  if (hour < 18) return localize("Good afternoon") as string;
+  return localize("Good evening") as string;
 }
 
 // Mirrored by the agent's evals/routing/starters.eval.ts; change both together.
@@ -326,6 +332,7 @@ const STARTERS: {
 
 function EmptyState({ bottomOffset }: Readonly<{ bottomOffset: number }>) {
   const aui = useAui();
+  const localize = useLocalize();
   const { loggedInUser } = useLoggedInUser();
   const firstName = loggedInUser?.name?.trim().split(/\s+/)[0];
 
@@ -347,12 +354,12 @@ function EmptyState({ bottomOffset }: Readonly<{ bottomOffset: number }>) {
             {/* Hidden from the outline: the page beside the panel has its own heading. */}
             <h1 aria-hidden="true" className="text-xl">
               {firstName
-                ? `${timeOfDayGreeting()}, ${firstName}!`
-                : `${timeOfDayGreeting()}!`}
+                ? `${timeOfDayGreeting(localize)}，${firstName}！`
+                : `${timeOfDayGreeting(localize)}！`}
             </h1>
           </div>
           <Paragraph className="justify-center">
-            Get started with some examples
+            <TransText>Get started with some examples</TransText>
           </Paragraph>
         </div>
 
@@ -366,7 +373,7 @@ function EmptyState({ bottomOffset }: Readonly<{ bottomOffset: number }>) {
               className="inline-flex items-center gap-1.5 rounded-full border border-nb-gray-850 bg-nb-gray-900 px-3 py-1.5 text-xs text-nb-gray-300 transition-colors hover:border-nb-gray-800 hover:bg-nb-gray-850 hover:text-nb-gray-100"
             >
               {starter.icon}
-              {starter.label}
+              {localize(starter.label)}
             </button>
           ))}
         </div>
@@ -441,6 +448,7 @@ function Composer({
   onAnswerOpen: (text: string) => void;
 }>) {
   const aui = useAui();
+  const localize = useLocalize();
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const isArmed = useArmingDelay(pendingId);
@@ -509,7 +517,9 @@ function Composer({
       <ComposerPrimitive.Input
         ref={inputRef}
         rows={1}
-        placeholder={composerPlaceholder(question, openQuestion, freeText)}
+        placeholder={localize(
+          composerPlaceholder(question, openQuestion, freeText),
+        )}
         className="max-h-32 min-h-[38px] w-full resize-none bg-transparent px-0.5 py-1.5 text-sm text-nb-gray-100 outline-none placeholder:text-neutral-400/70"
       />
 
@@ -520,7 +530,7 @@ function Composer({
         {(question || openQuestion) && (
           <button
             type="button"
-            aria-label="Send answer"
+            aria-label={localize("Send answer")}
             onClick={submitAnswer}
             className={cn(
               "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors",
@@ -534,7 +544,7 @@ function Composer({
         {!question && !openQuestion && (
           <AuiIf condition={(s) => !s.thread.isRunning}>
             <ComposerPrimitive.Send
-              aria-label="Send"
+              aria-label={localize("Send")}
               className={cn(
                 "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors",
                 "bg-netbird-500 text-white hover:bg-netbird-500/90",
@@ -581,6 +591,7 @@ export function AssistantThread({
     error,
   } = useAssistant();
   const aui = useAui();
+  const localize = useLocalize();
 
   const [answerFailure, setAnswerFailure] = useState<{
     requestId: string;
@@ -630,7 +641,10 @@ export function AssistantThread({
     if (!choice) return false;
     const answered = typedAnswer(choice, text);
     if (answered === null) {
-      setAnswerFailure({ requestId: choice.requestId, message: NO_SUCH_OPTION });
+      setAnswerFailure({
+        requestId: choice.requestId,
+        message: localize(NO_SUCH_OPTION) as string,
+      });
       return false;
     }
     respond(answered, text);
@@ -734,7 +748,7 @@ export function AssistantThread({
       >
         <ThreadPrimitive.ScrollToBottom
           className="absolute -top-9 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-nb-gray-800 bg-nb-gray-900 text-nb-gray-300 shadow-md hover:text-nb-gray-100 disabled:invisible"
-          aria-label="Scroll to bottom"
+          aria-label={localize("Scroll to bottom")}
         >
           <ArrowDown size={15} />
         </ThreadPrimitive.ScrollToBottom>
@@ -785,7 +799,9 @@ export function AssistantThread({
             )}
           </div>
           <p className="pb-1 pt-3 text-center text-xs leading-none text-nb-gray-500 dark:text-gray-400">
-            Assistant can make mistakes. Always check details.
+            <TransText>
+              Assistant can make mistakes. Always check details.
+            </TransText>
           </p>
         </div>
       </div>

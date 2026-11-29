@@ -24,8 +24,6 @@ import { isNetbirdSSHProtocolSupported } from "@utils/version";
 import { OperatingSystem } from "@/interfaces/OperatingSystem";
 import { Peer } from "@/interfaces/Peer";
 import { PeerSSHPolicyModal } from "@/modules/peer/PeerSSHPolicyModal";
-import { getOperatingSystem } from "@hooks/useOperatingSystem";
-import { OperatingSystem } from "@/interfaces/OperatingSystem";
 import { TransText } from "@/i18n/trans-text";
 import zhMap from "@/i18n/zh-map";
 

@@ -1,5 +1,6 @@
 import { SelectDropdown } from "@components/select/SelectDropdown";
 import * as React from "react";
+import zhMap from "@/i18n/zh-map";
 
 // IPVersion is the IP version used to reach a peer. Only these two values are
 // meaningful, so the select and everything it feeds are typed on them rather
@@ -23,8 +24,8 @@ export function IPVersionSelect({ value, onChange, hasIPv6 }: Props) {
       // only two it can emit, and anything else narrows to "4".
       onChange={(v) => onChange(v === "6" ? "6" : "4")}
       options={[
-        { value: "4", label: "IPv4" },
-        { value: "6", label: "IPv6", disabled: !hasIPv6 },
+        { value: "4", label: zhMap["IPv4"] || "IPv4" },
+        { value: "6", label: zhMap["IPv6"] || "IPv6", disabled: !hasIPv6 },
       ]}
     />
   );

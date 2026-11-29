@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@components/Button";
 import { Callout } from "@components/Callout";
 import HelpText from "@components/HelpText";
@@ -22,6 +24,9 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { useMemo, useState } from "react";
+import { TransText } from "@/i18n/trans-text";
+import zhMap from "@/i18n/zh-map";
+import { useLocalize } from "@/i18n/use-localize";
 import { OperatingSystem } from "@/interfaces/OperatingSystem";
 import { Peer } from "@/interfaces/Peer";
 import {
@@ -64,6 +69,7 @@ export const VNCConnectModal = ({
   loading,
   onConnect,
 }: Props) => {
+  const localize = useLocalize();
   const netbirdAvailable = netbirdSupported && netbirdEnabled;
   const [target, setTarget] = useState<VNCTarget>(
     netbirdAvailable ? initial.target : "external",
@@ -116,7 +122,7 @@ export const VNCConnectModal = ({
         <ModalHeader
           icon={<ScreenShareIcon className={"text-netbird"} size={18} />}
           title={peer.name}
-          description={`Connect to ${peer.ip} via VNC`}
+          description={localize(`Connect to ${peer.ip} via VNC`)}
           color={"netbird"}
         />
         <Separator />
@@ -135,11 +141,20 @@ export const VNCConnectModal = ({
           )}
 
           <div>
-            <Label>Server</Label>
+            <Label><TransText>Server</TransText></Label>
             <HelpText>
-              {isExternal
-                ? "Requires a VNC server already running on the peer. Not authenticated by NetBird, and its user is not asked to approve."
-                : "Built into the client. Authenticated, and the peer's user is asked to approve."}
+              {isExternal ? (
+                <TransText>
+                  Requires a VNC server already running on the peer. Not
+                  authenticated by NetBird, and its user is not asked to
+                  approve.
+                </TransText>
+              ) : (
+                <TransText>
+                  Built into the client. Authenticated, and the peer&apos;s user
+                  is asked to approve.
+                </TransText>
+              )}
             </HelpText>
             <SegmentedTabs
               value={target}
@@ -151,27 +166,34 @@ export const VNCConnectModal = ({
                   disabled={!netbirdAvailable}
                 >
                   <ShieldCheckIcon size={16} />
-                  NetBird
+                  <TransText>NetBird</TransText>
                 </SegmentedTabs.Trigger>
                 <SegmentedTabs.Trigger value="external">
                   <ServerIcon size={16} />
-                  External
+                  <TransText>External</TransText>
                 </SegmentedTabs.Trigger>
               </SegmentedTabs.List>
             </SegmentedTabs>
             {!netbirdAvailable && (
               <HelpText className={"mt-3"}>
-                {netbirdSupported
-                  ? "Not enabled on this peer. Turn it on with netbird up --allow-server-vnc."
-                  : "Not available on this peer's operating system."}
+                {netbirdSupported ? (
+                  <TransText>
+                    Not enabled on this peer. Turn it on with netbird up
+                    --allow-server-vnc.
+                  </TransText>
+                ) : (
+                  <TransText>
+                    Not available on this peer&apos;s operating system.
+                  </TransText>
+                )}
               </HelpText>
             )}
           </div>
 
           {isExternal && (
             <div>
-              <Label>Port</Label>
-              <HelpText>The port the VNC server listens on.</HelpText>
+              <Label><TransText>Port</TransText></Label>
+              <HelpText><TransText>The port the VNC server listens on.</TransText></HelpText>
               <Input
                 maxWidthClass={""}
                 placeholder={String(DEFAULT_EXTERNAL_VNC_PORT)}
@@ -195,9 +217,9 @@ export const VNCConnectModal = ({
 
           {supportsSessionMode && (
             <div>
-              <Label>Session</Label>
+              <Label><TransText>Session</TransText></Label>
               <HelpText>
-                Attach to the screen in use, or start a new desktop.
+                <TransText>Attach to the screen in use, or start a new desktop.</TransText>
               </HelpText>
               <SegmentedTabs
                 value={mode}
@@ -206,11 +228,11 @@ export const VNCConnectModal = ({
                 <SegmentedTabs.List className="rounded-lg border">
                   <SegmentedTabs.Trigger value="attach">
                     <MonitorIcon size={16} />
-                    Current screen
+                    <TransText>Current screen</TransText>
                   </SegmentedTabs.Trigger>
                   <SegmentedTabs.Trigger value="session">
                     <UserIcon size={16} />
-                    New desktop
+                    <TransText>New desktop</TransText>
                   </SegmentedTabs.Trigger>
                 </SegmentedTabs.List>
               </SegmentedTabs>
@@ -219,8 +241,8 @@ export const VNCConnectModal = ({
 
           {effectiveMode === "session" && (
             <div>
-              <Label>User</Label>
-              <HelpText>The account to start the desktop as.</HelpText>
+              <Label><TransText>User</TransText></Label>
+              <HelpText><TransText>The account to start the desktop as.</TransText></HelpText>
               <Input
                 placeholder={"root"}
                 value={username}
@@ -238,15 +260,19 @@ export const VNCConnectModal = ({
           )}
 
           <div>
-            <Label>IP Version</Label>
-            <HelpText>The IP version used to reach the peer.</HelpText>
+            <Label><TransText>IP Version</TransText></Label>
+            <HelpText><TransText>The IP version used to reach the peer.</TransText></HelpText>
             <SelectDropdown
               value={ipVersion}
               onChange={setIpVersion}
               options={[
-                { value: "", label: "Automatic" },
-                { value: "4", label: "IPv4" },
-                { value: "6", label: "IPv6", disabled: !peer.ipv6 },
+                { value: "", label: zhMap["Automatic"] || "Automatic" },
+                { value: "4", label: zhMap["IPv4"] || "IPv4" },
+                {
+                  value: "6",
+                  label: zhMap["IPv6"] || "IPv6",
+                  disabled: !peer.ipv6,
+                },
               ]}
             />
           </div>
@@ -261,7 +287,7 @@ export const VNCConnectModal = ({
               onClick={handleConnect}
             >
               {loading && <IconLoader2 size={16} className={"animate-spin"} />}
-              Connect
+              <TransText>Connect</TransText>
             </Button>
           </div>
         </ModalFooter>

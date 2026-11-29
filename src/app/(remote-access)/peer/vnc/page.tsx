@@ -10,6 +10,8 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { TransText } from "@/i18n/trans-text";
+import zhMap from "@/i18n/zh-map";
 import { OperatingSystem } from "@/interfaces/OperatingSystem";
 import type { Peer } from "@/interfaces/Peer";
 import { sendErrorNotification } from "@/modules/remote-access/errorNotification";
@@ -96,10 +98,12 @@ function PeerLoadError() {
   return (
     <div className="w-full h-full flex items-center justify-center flex-col text-center gap-3 bg-nb-gray-950 p-6">
       <div className="text-nb-gray-200 text-base">
-        Could not load this peer.
+        <TransText>Could not load this peer.</TransText>
       </div>
       <div className="text-sm text-nb-gray-400">
-        Reload the window, or close it and try again from the dashboard.
+        <TransText>
+          Reload the window, or close it and try again from the dashboard.
+        </TransText>
       </div>
     </div>
   );
@@ -108,9 +112,13 @@ function PeerLoadError() {
 function MissingPeerError() {
   return (
     <div className="w-full h-full flex items-center justify-center flex-col text-center gap-3 bg-nb-gray-950 p-6">
-      <div className="text-nb-gray-200 text-base">No peer selected.</div>
+      <div className="text-nb-gray-200 text-base">
+        <TransText>No peer selected.</TransText>
+      </div>
       <div className="text-sm text-nb-gray-400">
-        Open the VNC viewer from a peer in the dashboard, or close this window.
+        <TransText>
+          Open the VNC viewer from a peer in the dashboard, or close this window.
+        </TransText>
       </div>
     </div>
   );
@@ -516,12 +524,12 @@ function VNCSession({
     return (
       <div className="w-full h-full flex items-center justify-center flex-col text-center gap-4 bg-nb-gray-950">
         <div className="text-nb-gray-200 font-normal text-base flex gap-2 items-center justify-center">
-          Disconnected from {peer.name}
+          <TransText>Disconnected from</TransText> {peer.name}
           <button
             className="underline-offset-4 items-center transition-all duration-200 inline-flex gap-1 text-netbird hover:underline font-normal"
             onClick={handleReconnect}
           >
-            Reconnect
+            <TransText>Reconnect</TransText>
           </button>
         </div>
         {vnc.error && (

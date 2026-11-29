@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useSWRConfig } from "swr";
 import IntegrationIcon from "@/assets/icons/IntegrationIcon";
+import { useLocalize } from "@/i18n/use-localize";
 import SettingsIcon from "@/assets/icons/SettingsIcon";
 import type { PageContextEntry, PageContextType } from "@/interfaces/Assistant";
 import { OSLogo } from "@/modules/peers/PeerOSCell";
@@ -78,6 +79,7 @@ function Chip({
   entry: PageContextEntry;
   onDismiss: () => void;
 }>) {
+  const localize = useLocalize();
   const { label, Icon, os, user } = useContextChip(entry);
 
   return (
@@ -93,8 +95,8 @@ function Chip({
       <button
         type="button"
         onClick={onDismiss}
-        aria-label="Remove context"
-        title="Don't send this"
+        aria-label={localize("Remove context")}
+        title={localize("Don't send this")}
         className="ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-nb-gray-300 transition-colors hover:bg-nb-gray-850 hover:text-nb-gray-100"
       >
         <X size={14} />
