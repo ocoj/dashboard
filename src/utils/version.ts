@@ -3,7 +3,10 @@ import dayjs from "dayjs";
 import { OperatingSystem } from "@/interfaces/OperatingSystem";
 import { NetbirdRelease } from "@/interfaces/Version";
 
-const GITHUB_API_ENDPOINT = "https://api.github.com";
+// Same-origin endpoint served by the dashboard container. It proxies and
+// caches GitHub's latest-release response, so browsers never hit GitHub's
+// unauthenticated per-IP limit directly.
+const LATEST_RELEASE_ENDPOINT = "/latest-release";
 const LATEST_RELEASE_CHECK_INTERVAL_IN_MINUTES = 10;
 
 export const getLatestNetbirdRelease = async (
@@ -16,22 +19,25 @@ export const getLatestNetbirdRelease = async (
       dayjs().subtract(LATEST_RELEASE_CHECK_INTERVAL_IN_MINUTES, "minute"),
     );
 
-  if (runFetch) {
-    const data = (await fetch(
-      `${GITHUB_API_ENDPOINT}/repos/netbirdio/netbird/releases/latest`,
-    ).then((response) => response.json())) as any;
+  if (!runFetch) return release;
 
-    try {
-      return {
-        latest_version: data.name,
-        last_checked: new Date(),
-        url: data.html_url as string,
-      } as NetbirdRelease;
-    } catch (e) {
-      console.warn(e);
-      return undefined;
-    }
-  } else {
+  try {
+    const response = await fetch(LATEST_RELEASE_ENDPOINT);
+    if (!response.ok) return release;
+
+    const data = (await response.json()) as {
+      name?: string;
+      html_url?: string;
+    };
+    if (!data?.name) return release;
+
+    return {
+      latest_version: data.name,
+      last_checked: new Date(),
+      url: data.html_url as string,
+    } as NetbirdRelease;
+  } catch (e) {
+    console.warn(e);
     return release;
   }
 };

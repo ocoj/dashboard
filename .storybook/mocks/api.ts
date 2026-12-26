@@ -66,7 +66,15 @@ window.fetch = async (input, init) => {
       : input.url,
     location.href,
   );
-  if (url.origin === location.origin) return originalFetch(input, init);
+  if (url.origin === location.origin) {
+    if (url.pathname === "/latest-release") {
+      return json({
+        tag_name: "v0.60.0",
+        name: "v0.60.0",
+      });
+    }
+    return originalFetch(input, init);
+  }
   const method = (init?.method ?? "GET").toUpperCase();
   const answer = (handler: Handler, path: string) =>
     typeof handler === "function"

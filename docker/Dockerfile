@@ -5,7 +5,9 @@ FROM alpine:3.24
 # installing an older package.
 RUN apk add --no-cache bash curl less ca-certificates git tzdata zip gettext \
     'nginx>=1.30.7' curl supervisor certbot-nginx && \
-    rm -rf /var/cache/apk/* && mkdir -p /run/nginx
+    rm -rf /var/cache/apk/* && \
+    mkdir -p /run/nginx /var/cache/nginx/latest-release && \
+    chown -R nginx:nginx /var/cache/nginx
 
 STOPSIGNAL SIGINT
 EXPOSE 80

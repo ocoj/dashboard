@@ -5,7 +5,7 @@ FROM alpine:3.24
 # installing an older package.
 RUN apk add --no-cache bash ca-certificates gettext 'nginx>=1.30.7' tzdata && \
     rm -rf /var/cache/apk/* && \
-    mkdir -p /tmp/nginx
+    mkdir -p /tmp/nginx /var/cache/nginx/latest-release
 
 STOPSIGNAL SIGINT
 EXPOSE 8080
@@ -24,8 +24,8 @@ RUN sed -i \
       /etc/nginx/http.d/default.conf && \
     sed -i '/^user nginx;$/d' /etc/nginx/nginx.conf && \
     chmod +x /usr/local/init_react_envs.sh && \
-    chgrp -R 0 /etc/nginx/http.d /usr/share/nginx/html /tmp/nginx && \
-    chmod -R g=u /etc/nginx/http.d /usr/share/nginx/html /tmp/nginx
+    chgrp -R 0 /etc/nginx/http.d /usr/share/nginx/html /tmp/nginx /var/cache/nginx && \
+    chmod -R g=u /etc/nginx/http.d /usr/share/nginx/html /tmp/nginx /var/cache/nginx
 
 USER 10001:0
 ENTRYPOINT ["/usr/local/init_react_envs.sh"]

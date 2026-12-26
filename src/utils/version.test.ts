@@ -1,5 +1,51 @@
-import { describe, expect, it } from "vitest";
-import { compareVersions, isNewerVersion, usesStandardSSHPort } from "./version";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  compareVersions,
+  getLatestNetbirdRelease,
+  isNewerVersion,
+  usesStandardSSHPort,
+} from "./version";
+
+describe("getLatestNetbirdRelease", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("reads the latest release from the same-origin server cache", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        name: "v0.86.0",
+        html_url: "https://github.com/netbirdio/netbird/releases/tag/v0.86.0",
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const release = await getLatestNetbirdRelease();
+
+    expect(fetchMock).toHaveBeenCalledWith("/latest-release");
+    expect(release?.latest_version).toBe("v0.86.0");
+    expect(release?.url).toBe(
+      "https://github.com/netbirdio/netbird/releases/tag/v0.86.0",
+    );
+  });
+
+  it("keeps the cached release when the endpoint fails", async () => {
+    const cached = {
+      latest_version: "v0.86.0",
+      last_checked: new Date(0),
+      url: "https://github.com/netbirdio/netbird/releases/tag/v0.86.0",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue({ ok: false, status: 403, json: async () => ({}) }),
+    );
+
+    await expect(getLatestNetbirdRelease(cached)).resolves.toEqual(cached);
+  });
+});
 
 describe("usesStandardSSHPort", () => {
   it.each([
