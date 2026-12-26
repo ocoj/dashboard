@@ -131,6 +131,7 @@ const RULES: Rule[] = [
     (m) => `恢复${{ network: "网络", group: "组", policy: "策略", resource: "资源" }[m[1]]}「${m[2]}」？`],
   [new RegExp(String.raw`^Remove the routing peer “(.*)”\?$`), (m) => `移除路由节点「${m[1]}」？`],
   [new RegExp(String.raw`^Revert your changes to “(.+)”\?$`), (m) => `还原对「${m[1]}」的更改？`],
+  [new RegExp(String.raw`^Connect NetBird with (.+)$`), (m) => `将 NetBird 与 ${m[1]} 连接`],
 
 ];
 

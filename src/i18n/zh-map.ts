@@ -4341,6 +4341,8 @@ const zhMap: Record<string, string> = {
   'Open the MCP settings in Cursor and sign in for `netbird`': '在 Cursor 中打开 MCP 设置并登录 `netbird`',
   'Start the `netbird` server in VS Code and sign in when it asks': '在 VS Code 中启动 `netbird` 服务器并按提示登录',
   'Other Clients': '其他客户端',
+  'Hybrid ML-KEM key exchange has landed in NetBird 0.85. Your tunnels can now resist quantum attacks.': '混合 ML-KEM 密钥交换已在 NetBird 0.85 中推出。您的隧道现在可以抵御量子攻击。',
+  'Opt in to try it': '立即启用体验',
   'Deletes its generated setup key': '删除其生成的安装密钥',
   'Remove this change?': '移除此更改？',
 }

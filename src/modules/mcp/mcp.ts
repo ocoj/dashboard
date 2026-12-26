@@ -1,3 +1,5 @@
+import zhMap from "@/i18n/zh-map";
+
 export const MCP_DOCS_URL = "https://docs.netbird.io/manage/mcp-server";
 export const MCP_CLIENTS_DOCS_URL =
   "https://docs.netbird.io/manage/mcp-server/connect-clients";
@@ -202,7 +204,7 @@ export const getMcpClients = (url: string): McpClient[] => [
   },
   {
     id: "other",
-    name: "Other Clients",
+    name: zhMap["Other Clients"] || "Other Clients",
     href: `${MCP_CLIENTS_DOCS_URL}#other-mcp-clients`,
     steps: [],
   },
