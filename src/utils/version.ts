@@ -4,7 +4,7 @@ import { OperatingSystem } from "@/interfaces/OperatingSystem";
 import { NetbirdRelease } from "@/interfaces/Version";
 
 // Same-origin endpoint served by the dashboard container. It proxies and
-// caches GitHub's latest-release response, so browsers never hit GitHub's
+// caches NetBird's latest-release manifest, so browsers never hit GitHub's
 // unauthenticated per-IP limit directly.
 const LATEST_RELEASE_ENDPOINT = "/latest-release";
 const LATEST_RELEASE_CHECK_INTERVAL_IN_MINUTES = 10;
