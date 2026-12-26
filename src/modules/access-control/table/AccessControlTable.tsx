@@ -479,6 +479,8 @@ export default function AccessControlTable({
         />
       )}
       <DataTable
+        id={isGroupPage ? "group-access-control" : "access-control"}
+        showColumnSettings
         headingTarget={headingTarget}
         isLoading={isLoading}
         wrapperComponent={isGroupPage ? Card : undefined}
@@ -567,7 +569,7 @@ export default function AccessControlTable({
               }
               title={zhMap["Create New Policy"] || "Create New Policy"}
               description={
-                "It looks like you don't have any policies yet. Policies can allow connections by specific protocol and ports."
+                (zhMap["It looks like you don't have any policies yet. Policies can allow connections by specific protocol and ports."] || "It looks like you don't have any policies yet. Policies can allow connections by specific protocol and ports.")
               }
               button={
                 <div className={"flex gap-4 items-center justify-center"}>

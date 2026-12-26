@@ -83,6 +83,8 @@ const RULES: Rule[] = [
     (m) => `${m[1]} 已成功${successVerb(m[2])}`],
   [new RegExp(String.raw`^(.+) was successfully (enabled|disabled)\.?$`),
     (m) => `${m[1]} 已成功${m[2] === "enabled" ? "启用" : "禁用"}`],
+  [new RegExp(String.raw`^Streaming to (\d+) destinations\.$`),
+    (m) => `正在流式传输到 ${m[1]} 个目的地。`],
   [new RegExp(String.raw`^(.+) was successfully (deleted|updated) successfully\.$`), (m) => `${m[1]} 已成功更新`],
   [new RegExp(String.raw`^(.+) was successfully added to (.+)\.$`), (m) => `${m[1]} 已成功添加到 ${m[2]}。`],
   [new RegExp(String.raw`^(.+) has been successfully (removed|added)$`), (m) =>
@@ -110,6 +112,25 @@ const RULES: Rule[] = [
   // ---------- 助手 / 远程访问：运行时拼接 ----------
   [new RegExp(String.raw`^Connect to (.+) via VNC$`), (m) => `通过 VNC 连接到 ${m[1]}`],
   [new RegExp(String.raw`^(.+) on port (\d+)$`), (m) => `${m[1]}，端口 ${m[2]}`],
+
+  // ---------- 事件流 / 草稿变更 / 控制中心 ----------
+  [new RegExp(String.raw`^Disabled · (\d+) sinks?$`), (m) => `已禁用 · ${m[1]} 个接收器`],
+  [new RegExp(String.raw`^Enabled · (\d+) of (\d+) sinks? active$`), (m) => `已启用 · ${m[1]}/${m[2]} 个接收器活跃`],
+  [new RegExp(String.raw`^(.+) was (enabled|disabled)\.$`), (m) => `${m[1]} 已${m[2] === "enabled" ? "启用" : "禁用"}。`],
+  [new RegExp(String.raw`^(.+) was deleted\.$`), (m) => `${m[1]} 已删除。`],
+  [new RegExp(String.raw`^Stream events to (.+)$`), (m) => `将事件流式传输到 ${m[1]}`],
+  [new RegExp(String.raw`^Removes it from (\d+) (policies|policy|resources|resource)$`),
+    (m) => `从 ${m[1]} 个${m[2].startsWith("polic") ? "策略" : "资源"}中移除`],
+  [new RegExp(String.raw`^Drops (\d+) routing-peer changes?$`), (m) => `移除 ${m[1]} 项路由节点更改`],
+  [new RegExp(String.raw`^Detaches (\d+) resources? to “No Network”$`), (m) => `将 ${m[1]} 个资源分离到「无网络」`],
+  [new RegExp(String.raw`^Remove the new (group|network|resource|policy) “(.+)”\?$`),
+    (m) => `移除新${{ group: "组", network: "网络", resource: "资源", policy: "策略" }[m[1]]}「${m[2]}」？`],
+  [new RegExp(String.raw`^Remove the installed peer “(.+)” from this list\?$`), (m) => `从此列表中移除已安装的节点「${m[1]}」？`],
+  [new RegExp(String.raw`^Remove the peer “(.+)”\?$`), (m) => `移除节点「${m[1]}」？`],
+  [new RegExp(String.raw`^Restore the (network|group|policy|resource) “(.+)”\?$`),
+    (m) => `恢复${{ network: "网络", group: "组", policy: "策略", resource: "资源" }[m[1]]}「${m[2]}」？`],
+  [new RegExp(String.raw`^Remove the routing peer “(.*)”\?$`), (m) => `移除路由节点「${m[1]}」？`],
+  [new RegExp(String.raw`^Revert your changes to “(.+)”\?$`), (m) => `还原对「${m[1]}」的更改？`],
 
 ];
 

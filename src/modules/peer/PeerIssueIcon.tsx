@@ -1,4 +1,5 @@
 import FullTooltip from "@components/FullTooltip";
+import { cn } from "@utils/helpers";
 import { AlertTriangle, Clock } from "lucide-react";
 import * as React from "react";
 import { PeerDisapprovalReason } from "@/cloud/edr/PeerDisapprovalReason";
@@ -49,12 +50,16 @@ export const usePeerIssueIcon = (peer: Peer): React.ReactNode | null => {
     if (isAnyIntegrationEnabled) {
       return (
         <FullTooltip
-          interactive={false}
+          contentClassName={"p-0 border-0"}
           content={
             <div className={"max-w-xs text-xs"}>
-              <div>
-                This peer is not compliant with {activeIntegrationName} and
-                cannot connect until compliance is restored or bypassed.
+              <div
+                className={cn(
+                  "px-4 py-2.5 border border-nb-gray-920",
+                  peer.disapproval_reason && "border-b-0",
+                )}
+              >
+                <TransText>This peer is not compliant with</TransText> {activeIntegrationName} <TransText>and cannot connect until compliance is restored or bypassed.</TransText>
               </div>
               <PeerDisapprovalReason peer={peer} />
             </div>
@@ -72,8 +77,7 @@ export const usePeerIssueIcon = (peer: Peer): React.ReactNode | null => {
         interactive={false}
         content={
           <div className={"text-xs max-w-xs"}>
-            This peer needs admin approval before it can connect. Approve it
-            from the row&apos;s actions menu.
+            <TransText>This peer needs admin approval before it can connect. Approve it from the row&apos;s actions menu.</TransText>
           </div>
         }
       >
@@ -91,8 +95,7 @@ export const usePeerIssueIcon = (peer: Peer): React.ReactNode | null => {
         interactive={false}
         content={
           <div className={"text-xs max-w-xs"}>
-            This peer&apos;s login has expired. Re-authenticate from the
-            NetBird client on the device to bring it back online.
+            <TransText>This peer&apos;s login has expired. Re-authenticate from the NetBird client on the device to bring it back online.</TransText>
           </div>
         }
       >

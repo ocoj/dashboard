@@ -30,6 +30,7 @@ export const RouteTableColumns: ColumnDef<Route>[] = [
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 200 },
     cell: ({ row }) => <PeerRouteNameCell route={row.original} />,
   },
   {
@@ -58,7 +59,7 @@ export const RouteTableColumns: ColumnDef<Route>[] = [
     id: "enabled",
     accessorKey: "enabled",
     enableSorting: false,
-    meta: { className: ENABLED_COLUMN_CLASS.xl },
+    meta: { className: ENABLED_COLUMN_CLASS.xl, fit: true },
     header: ({ column }) => (
       <DataTableHeader column={column} sorting={false}>
         <TransText>Active</TransText>
@@ -69,6 +70,7 @@ export const RouteTableColumns: ColumnDef<Route>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <PeerRouteActionCell route={row.original} />,
   },
 ];
@@ -89,6 +91,8 @@ export default function PeerRoutesTable({
   return (
     <>
       <DataTable
+        id="peer-routes"
+        showColumnSettings
         wrapperComponent={Card}
         wrapperProps={{
           className: cn("w-full"),
@@ -100,7 +104,7 @@ export default function PeerRoutesTable({
             className={"py-4"}
             title={zhMap["This peer has no network routes"] || "This peer has no network routes"}
             description={
-              "You don't have any assigned network routes yet. You can add this peer to an existing network or create a new network route."
+              (zhMap["You don't have any assigned network routes yet. You can add this peer to an existing network or create a new network route."] || "You don't have any assigned network routes yet. You can add this peer to an existing network or create a new network route.")
             }
             icon={
               <NetworkRoutesIcon size={20} className={"fill-nb-gray-300"} />

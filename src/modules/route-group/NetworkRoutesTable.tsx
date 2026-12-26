@@ -34,7 +34,6 @@ import { usePermissions } from "@/contexts/PermissionsProvider";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { Group } from "@/interfaces/Group";
 import { GroupedRoute, Route } from "@/interfaces/Route";
-import { AddExitNodeButton } from "@/modules/exit-node/AddExitNodeButton";
 import GroupedRouteActionCell from "@/modules/route-group/GroupedRouteActionCell";
 import GroupedRouteHighAvailabilityCell from "@/modules/route-group/GroupedRouteHighAvailabilityCell";
 import GroupedRouteNameCell from "@/modules/route-group/GroupedRouteNameCell";
@@ -53,6 +52,7 @@ export const GroupedRouteTableColumns: ColumnDef<GroupedRoute>[] = [
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <GroupedRouteNameCell groupedRoute={row.original} />,
   },
   {
@@ -129,6 +129,7 @@ export const GroupedRouteTableColumns: ColumnDef<GroupedRoute>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <GroupedRouteActionCell groupedRoute={row.original} />,
   },
 ];
@@ -239,6 +240,8 @@ export default function NetworkRoutesTable({
         distributionGroups={distributionGroups}
       />
       <DataTable
+        id={isGroupPage ? "group-network-routes" : "network-routes"}
+        showColumnSettings
         headingTarget={headingTarget}
         isLoading={isLoading}
         text={zhMap["Network Routes"] || "Network Routes"}
@@ -272,9 +275,11 @@ export default function NetworkRoutesTable({
         renderExpandedRow={(row) => {
           const data = cloneDeep(row);
           return (
-            <GroupRouteProvider groupedRoute={data}>
-              <RouteTable row={data} />
-            </GroupRouteProvider>
+            <div className={"w-0 min-w-full"}>
+              <GroupRouteProvider groupedRoute={data}>
+                <RouteTable row={data} />
+              </GroupRouteProvider>
+            </div>
           );
         }}
         getStartedCard={
@@ -286,11 +291,10 @@ export default function NetworkRoutesTable({
               className={"py-4"}
               title={zhMap["This group is not used within any network routes yet"] || "This group is not used within any network routes yet"}
               description={
-                "Assign this group when creating a new route to see them listed here."
+                (zhMap["Assign this group when creating a new route to see them listed here."] || "Assign this group when creating a new route to see them listed here.")
               }
             >
               <div className={"gap-x-4 flex items-center justify-center mt-4"}>
-                <AddExitNodeButton distributionGroups={distributionGroups} />
                 <Button
                   variant={"primary"}
                   className={""}
@@ -318,11 +322,10 @@ export default function NetworkRoutesTable({
               }
               title={zhMap["Create New Route"] || "Create New Route"}
               description={
-                "It looks like you don't have any routes. Access LANs and VPC by adding a network route."
+                (zhMap["It looks like you don't have any routes. Access LANs and VPC by adding a network route."] || "It looks like you don't have any routes. Access LANs and VPC by adding a network route.")
               }
               button={
                 <div className={"gap-x-4 flex items-center justify-center"}>
-                  <AddExitNodeButton distributionGroups={distributionGroups} />
                   <Button
                     variant={"primary"}
                     className={""}
@@ -356,7 +359,6 @@ export default function NetworkRoutesTable({
           <>
             {routes && routes?.length > 0 && (
               <div className={"gap-x-4 ml-auto flex"}>
-                <AddExitNodeButton distributionGroups={distributionGroups} />
                 <Button
                   variant={"primary"}
                   className={""}

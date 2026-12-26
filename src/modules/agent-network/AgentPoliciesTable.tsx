@@ -75,11 +75,12 @@ function NameCell({ policy }: { policy: AgentPolicy }) {
       inactiveDot={"gray"}
       text={policy.name}
       data-testid={policy.name}
+      fluid={true}
     >
       <DescriptionWithTooltip
         className={"mt-1"}
         text={policy.description}
-        maxChars={30}
+        fluid={true}
       />
     </ActiveInactiveRow>
   );
@@ -99,7 +100,7 @@ function SourceCell({ policy }: { policy: AgentPolicy }) {
       groups={groups}
       label={zhMap["Source Groups"] || "Source Groups"}
       description={
-        "Members of these groups are allowed to call the destination providers."
+        (zhMap["Members of these groups are allowed to call the destination providers."] || "Members of these groups are allowed to call the destination providers.")
       }
     />
   );
@@ -215,7 +216,7 @@ function ModelsCell({
             {listed.map((model) => (
               <div key={model}>· {model}</div>
             ))}
-            {rest > 0 && <div>· and {rest} more</div>}
+            {rest > 0 && <div><TransText>· and</TransText> {rest} more</div>}
           </div>
         }
       >
@@ -224,7 +225,7 @@ function ModelsCell({
           useHover={true}
           className={"px-3 gap-2 whitespace-nowrap"}
         >
-          {models.length} Models
+          {models.length} <TransText>Models</TransText>
         </Badge>
       </FullTooltip>
     </div>
@@ -267,9 +268,9 @@ function LimitsCell({
           content={
             <div className={"text-xs space-y-0.5"}>
               <div className={"font-semibold"}><TransText>Token Limit</TransText></div>
-              <div>· Group: {capDisplay(tl.groupCap, false)}</div>
-              <div>· Individual: {capDisplay(tl.userCap, false)}</div>
-              <div>· Resets every {formatLimitWindow(tl.windowSeconds)}</div>
+              <div><TransText>· Group:</TransText> {capDisplay(tl.groupCap, false)}</div>
+              <div><TransText>· Individual:</TransText> {capDisplay(tl.userCap, false)}</div>
+              <div><TransText>· Resets every</TransText> {formatLimitWindow(tl.windowSeconds)}</div>
             </div>
           }
         >
@@ -284,9 +285,9 @@ function LimitsCell({
           content={
             <div className={"text-xs space-y-0.5"}>
               <div className={"font-semibold"}><TransText>Budget Limit</TransText></div>
-              <div>· Group: {capDisplay(bl.groupCapUsd, true)}</div>
-              <div>· Individual: {capDisplay(bl.userCapUsd, true)}</div>
-              <div>· Resets every {formatLimitWindow(bl.windowSeconds)}</div>
+              <div><TransText>· Group:</TransText> {capDisplay(bl.groupCapUsd, true)}</div>
+              <div><TransText>· Individual:</TransText> {capDisplay(bl.userCapUsd, true)}</div>
+              <div><TransText>· Resets every</TransText> {formatLimitWindow(bl.windowSeconds)}</div>
             </div>
           }
         >
@@ -402,7 +403,7 @@ function ActionsCell({
           <DropdownMenuItem onClick={() => togglePolicy(policy.id)}>
             <div className={"flex gap-3 items-center"}>
               <Power size={14} className={"shrink-0"} />
-              {policy.enabled ? "Disable" : "Enable"}
+              {policy.enabled ? (zhMap["Disable"] || "Disable") : (zhMap["Enable"] || "Enable")}
             </div>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -518,6 +519,7 @@ export default function AgentPoliciesTable({ headingTarget }: Readonly<Props>) {
       header: ({ column }) => (
         <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>
       ),
+      meta: { minWidth: 280 },
       cell: ({ row }) => <NameCell policy={row.original} />,
     },
     {
@@ -583,6 +585,7 @@ export default function AgentPoliciesTable({ headingTarget }: Readonly<Props>) {
       id: "actions",
       accessorKey: "id",
       header: "",
+      meta: { fit: true },
       cell: ({ row }) => (
         <ActionsCell
           policy={row.original}

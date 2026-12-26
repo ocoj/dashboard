@@ -154,7 +154,7 @@ const TenantDropdown = ({ tenants, currentAccount, mspAccount }: Props) => {
           {tenantListItems.length == 0 && search == "" && (
             <div className={"max-w-xs mx-auto px-4"}>
               <DropdownInfoText>
-                {"Seems like you don't have any customers."}
+                {(zhMap["Seems like you don't have any customers."] || "Seems like you don't have any customers.")}
               </DropdownInfoText>
             </div>
           )}
@@ -178,6 +178,7 @@ const TenantDropdown = ({ tenants, currentAccount, mspAccount }: Props) => {
               }}
               estimatedItemHeight={56}
               maxHeight={340}
+              scrollbars={"vertical"}
               renderItem={(option, selected) => {
                 return (
                   <TenantItem
@@ -302,8 +303,7 @@ const TenantItem = ({
           <FullTooltip
             content={
               <div className={"max-w-xs text-xs"}>
-                Trial for this tenant has expired. Please upgrade the plan to
-                continue using the tenant.{" "}
+                <TransText>Trial for this tenant has expired. Please upgrade the plan to continue using the tenant.</TransText>{" "}
                 {!isInTenantContext && (
                   <InlineLink href={"/tenants"}>
                     <TransText>Go to Tenants</TransText>

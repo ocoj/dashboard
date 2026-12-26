@@ -282,6 +282,8 @@ export default function ResourcesTable({
 
   return (
     <DataTable
+      id="network-resources"
+      showColumnSettings
       wrapperComponent={Card}
       wrapperProps={{ className: "mt-6 pb-2 w-full" }}
       headingTarget={headingTarget}
@@ -312,13 +314,13 @@ export default function ResourcesTable({
           className={"py-4"}
           title={
             isGroupPage
-              ? "This group has no assigned resources"
-              : "This network has no resources"
+              ? (zhMap["This group has no assigned resources"] || "This group has no assigned resources")
+              : (zhMap["This network has no resources"] || "This network has no resources")
           }
           description={
             isGroupPage
-              ? "Assign this group to your resources inside your networks to see them listed here."
-              : "Add resources to this network to control what peers can access. Resources can be anything from a single IP, a subnet, or a domain."
+              ? (zhMap["Assign this group to your resources inside your networks to see them listed here."] || "Assign this group to your resources inside your networks to see them listed here.")
+              : (zhMap["Add resources to this network to control what peers can access. Resources can be anything from a single IP, a subnet, or a domain."] || "Add resources to this network to control what peers can access. Resources can be anything from a single IP, a subnet, or a domain.")
           }
           icon={<Layers3Icon size={20} className={"text-nb-gray-400"} />}
         >

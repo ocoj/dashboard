@@ -255,7 +255,7 @@ export function NameserverModalContent({
     <ModalContent flow="dns_nameserver" maxWidthClass={"max-w-xl"}>
       <ModalHeader
         icon={<DNSIcon className={"fill-current"} />}
-        title={isUpdate ? preset?.name : "Add Nameserver"}
+        title={isUpdate ? preset?.name : (zhMap["Add Nameserver"] || "Add Nameserver")}
         description={zhMap["Use a nameserver to resolve domains in your network"] || "Use a nameserver to resolve domains in your network"}
         color={"netbird"}
       />
@@ -328,7 +328,7 @@ export function NameserverModalContent({
               )}
 
               <Button
-                disabled={nameservers.length >= 3 || !canAction}
+                disabled={!canAction}
                 variant={"dotted"}
                 className={"w-full"}
                 size={"sm"}
@@ -463,7 +463,7 @@ export function NameserverModalContent({
               </HelpText>
               <Textarea
                 placeholder={
-                  "e.g., Berlin office resolver for remote developers"
+                  (zhMap["e.g., Berlin office resolver for remote developers"] || "e.g., Berlin office resolver for remote developers")
                 }
                 value={description}
                 rows={3}

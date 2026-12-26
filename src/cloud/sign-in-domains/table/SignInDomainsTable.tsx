@@ -83,6 +83,8 @@ export default function SignInDomainsTable({
 
   return (
     <DataTable
+      id="sign-in-domains"
+      showColumnSettings
       wrapperComponent={Card}
       wrapperProps={{ className: "w-full pb-1" }}
       useRowId={true}
@@ -102,7 +104,7 @@ export default function SignInDomainsTable({
           hideIcon
           title={zhMap["No sign-in domains yet"] || "No sign-in domains yet"}
           description={
-            "Add a domain, then verify ownership with a DNS record to start matching users to this account."
+            (zhMap["Add a domain, then verify ownership with a DNS record to start matching users to this account."] || "Add a domain, then verify ownership with a DNS record to start matching users to this account.")
           }
         />
       }

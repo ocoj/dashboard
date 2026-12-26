@@ -13,6 +13,8 @@ import { useLoggedInUser } from "@/contexts/UsersProvider";
 import { PlanTier } from "@/interfaces/Subscription";
 import { useAgentNetworkMode } from "@/modules/agent-network/useAgentNetworkMode";
 import { TransText } from "@/i18n/trans-text";
+import { getLicenseUrl } from "@/modules/billing/trial/licenseUrl";
+import zhMap from "@/i18n/zh-map";
 
 type Props = {
   plan?: PlanTier;
@@ -54,8 +56,8 @@ export const TrialOrUpgradeButton = ({
       <div>
         <div>
           {isTrialAvailable && offerTrial
-            ? "Only the owner or an administrator can start a free trial."
-            : "Only the owner or an administrator can upgrade the plan."}
+            ? (zhMap["Only the owner or an administrator can start a free trial."] || "Only the owner or an administrator can start a free trial.")
+            : (zhMap["Only the owner or an administrator can upgrade the plan."] || "Only the owner or an administrator can upgrade the plan.")}
         </div>
       </div>
     );
@@ -71,7 +73,7 @@ export const TrialOrUpgradeButton = ({
           className={cn("w-full h-[34px]")}
           disabled={!isOwnerOrAdmin}
         >
-          Go to Plans & Billing
+          <TransText>Go to Plans & Billing</TransText>
         </Button>
       </div>
     );
@@ -110,7 +112,7 @@ export const TrialOrUpgradeButton = ({
             {isLoading ? (
               <Loader2 size={15} className={"animate-spin"} />
             ) : (
-              "Start 14-Day Free Trial"
+              (zhMap["Start 14-Day Free Trial"] || "Start 14-Day Free Trial")
             )}
             {!canUpgrade && (
               <IconHelpCircle size={13} className={"relative -top-[1px]"} />
@@ -131,7 +133,8 @@ export const TrialOrUpgradeButton = ({
     );
   };
 
-  if (!isNetBirdCloud()) return <SelfHostedUpgradeButton variant={variant} />;
+  if (!isNetBirdCloud())
+    return <SelfHostedUpgradeButton variant={variant} feature={feature} />;
   if (!isOwnerOrAdmin) return <RegularUserContent />;
   if (!isTrialAvailable) return <PlansAndBillingButton />;
   if (!offerTrial) return <PlansAndBillingButton />;
@@ -141,16 +144,13 @@ export const TrialOrUpgradeButton = ({
 
 export const SelfHostedUpgradeButton = ({
   variant = "primary",
+  feature,
 }: {
   variant?: "primary" | "white";
+  feature?: keyof typeof PlanFeatures;
 }) => {
   const { only: agentNetworkOnly } = useAgentNetworkMode();
-  // Agent Network-only deployments point at the Agent Network pricing page
-  // (tagged so the visit is attributable); the regular self-hosted product
-  // keeps the on-prem pricing anchor.
-  const href = agentNetworkOnly
-    ? "https://netbird.ai/pricing?utm_source=dashboard_oss"
-    : "https://netbird.io/pricing#on-prem";
+  const href = getLicenseUrl({ feature, agentNetworkOnly });
   return (
     <div className={"relative top-1 min-w-[160px]"}>
       <a

@@ -72,12 +72,11 @@ export default function ReverseProxyClusterCell({
             </span>
           </span>
         }
+        className={"max-w-full"}
       >
-        <span
-          className={"inline-flex items-center gap-1.5 truncate cursor-help"}
-        >
+        <span className={"flex items-center gap-1.5 min-w-0 cursor-help"}>
           <Server size={11} className={"shrink-0"} />
-          {reverseProxy.proxy_cluster}
+          <span className={"truncate"}>{reverseProxy.proxy_cluster}</span>
         </span>
       </FullTooltip>
     ) : (
@@ -95,34 +94,33 @@ export default function ReverseProxyClusterCell({
       content={
         isNetBirdCloud() ? (
           <div className={"text-xs max-w-xs"}>
-            Cluster {reverseProxy.proxy_cluster} is offline. Please try again in
-            a few minutes. If the issue persists, check{" "}
+            <TransText>Cluster</TransText> {reverseProxy.proxy_cluster} <TransText>is offline. Please try again in a few minutes. If the issue persists, check</TransText>{" "}
             <InlineLink href={"https://status.netbird.io/"} target={"_blank"}>
               <TransText>NetBird Status</TransText>
             </InlineLink>{" "}
-            or reach out to{"  "}
+            <TransText>or reach out to</TransText>{"  "}
             <InlineLink href={"mailto:support@netbird.io"}>
               support@netbird.io
             </InlineLink>
           </div>
         ) : (
           <div className={"flex flex-col gap-1 text-xs max-w-xs"}>
-            Cluster {reverseProxy.proxy_cluster} is offline. Make sure the proxy
-            server is running and connected to the right management address.
+            <TransText>Cluster</TransText> {reverseProxy.proxy_cluster} <TransText>is offline. Make sure the proxy server is running and connected to the right management address.</TransText>
           </div>
         )
       }
       align={"center"}
       alignOffset={0}
+      className={compact ? "max-w-full" : undefined}
     >
       {compact ? (
         <span
           className={
-            "inline-flex items-center gap-1.5 text-red-500 cursor-help truncate"
+            "flex items-center gap-1.5 min-w-0 text-red-500 cursor-help"
           }
         >
           <AlertTriangle size={11} className={"shrink-0"} />
-          {reverseProxy.proxy_cluster}
+          <span className={"truncate"}>{reverseProxy.proxy_cluster}</span>
         </span>
       ) : (
         <div className="flex items-center gap-2" data-cluster-cell>

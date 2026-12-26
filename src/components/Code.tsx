@@ -3,6 +3,7 @@ import { cn } from "@utils/helpers";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import React from "react";
 import useCopyToClipboard from "@/hooks/useCopyToClipboard";
+import zhMap from "@/i18n/zh-map";
 
 type Props = {
   children: React.ReactNode;
@@ -63,13 +64,17 @@ export default function Code({
         </ScrollArea>
       </div>
       {showCopyIcon && (
-        <span
+        <button
+          type={"button"}
           onClick={handleCopy}
-          className={"absolute right-0 top-0 pt-3 pr-3 cursor-pointer z-10"}
+          aria-label={(zhMap["Copy to clipboard"] || "Copy to clipboard")}
+          className={
+            "absolute right-0 top-0 pt-3 pr-3 cursor-pointer z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netbird"
+          }
           data-testid="copy-to-clipboard"
         >
           {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-        </span>
+        </button>
       )}
     </div>
   );

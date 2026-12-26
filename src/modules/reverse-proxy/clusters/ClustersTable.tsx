@@ -44,6 +44,7 @@ const ClustersColumns: ColumnDef<ReverseProxyCluster>[] = [
       return <DataTableHeader column={column}><TransText>Cluster</TransText></DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <ClustersNameCell cluster={row.original} />,
   },
   {
@@ -60,6 +61,8 @@ const ClustersColumns: ColumnDef<ReverseProxyCluster>[] = [
     id: "features",
     header: () => <span className={"font-medium text-xs"}><TransText>Features</TransText></span>,
     enableSorting: false,
+    // The feature badges wrap onto more lines when the table runs out of room.
+    meta: { minWidth: 180 },
     cell: ({ row }) => <ClustersFeaturesCell cluster={row.original} />,
   },
   {
@@ -80,6 +83,7 @@ const ClustersColumns: ColumnDef<ReverseProxyCluster>[] = [
     id: "actions",
     accessorKey: "address",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <ClustersActionCell cluster={row.original} />,
   },
 ];

@@ -49,6 +49,7 @@ import zhMap from "@/i18n/zh-map";
 export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   {
     id: "select",
+    meta: { fit: true },
     header: ({ table }) => (
       <div className={"min-w-[20px] max-w-[20px]"}>
         <Checkbox
@@ -61,7 +62,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           disabled={!table.getRowModel().rows.some((row) => row.getCanSelect())}
-          aria-label="Select all groups on this page"
+          aria-label={zhMap["Select all groups on this page"] || "Select all groups on this page"}
         />
       </div>
     ),
@@ -94,6 +95,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
     header: ({ column }) => {
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
+    meta: { minWidth: 240 },
     cell: ({ row }) => {
       const in_use = !!row.getValue("in_use");
       return (
@@ -111,6 +113,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "users_count",
+    meta: { label: "Users" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -134,6 +137,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "peers_count",
+    meta: { label: "Peers" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -157,6 +161,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "policies_count",
+    meta: { label: "Policies" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -172,13 +177,14 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
         icon={<AccessControlIcon size={10} />}
         groupName={row.original.name}
         href={`/group?id=${row.original.id}&tab=policies`}
-        text={row.original.policies_count === 1 ? "Policy" : "Policies"}
+        text={row.original.policies_count === 1 ? (zhMap["Policy"] || "Policy") : (zhMap["Policies"] || "Policies")}
         count={row.original.policies_count}
       />
     ),
   },
   {
     accessorKey: "resources_count",
+    meta: { label: "Network Resources" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -203,6 +209,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "routes_count",
+    meta: { label: "Network Routes" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -225,6 +232,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "nameservers_count",
+    meta: { label: "Nameservers" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -247,6 +255,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "zones_count",
+    meta: { label: "Zones" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -269,6 +278,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   },
   {
     accessorKey: "setup_keys_count",
+    meta: { label: "Setup Keys" },
     header: ({ column }) => {
       return (
         <DataTableHeader
@@ -302,6 +312,7 @@ export const GroupsTableColumns: ColumnDef<GroupUsage>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => (
       <GroupProvider group={row.original} isDetailPage={false}>
         <GroupsActionCell group={row.original} inUse={row.getValue("in_use")} />
@@ -401,6 +412,8 @@ export default function GroupsTable({ headingTarget }: Readonly<Props>) {
         onCanceled={() => setSelectedRows({})}
       />
       <DataTable
+        id="groups"
+        showColumnSettings
         headingTarget={headingTarget}
         rowSelection={selectedRows}
         setRowSelection={setSelectedRows}

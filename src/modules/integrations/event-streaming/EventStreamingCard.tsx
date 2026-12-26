@@ -4,26 +4,25 @@ import { FileText } from "lucide-react";
 import Image, { StaticImageData } from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import datadogLogo from "@/assets/integrations/datadog.png";
-import firehoseLogo from "@/assets/integrations/firehose.png";
-import genericHttpLogo from "@/assets/integrations/generic-http.png";
-import s3Logo from "@/assets/integrations/s3.svg";
 import { usePermissions } from "@/contexts/PermissionsProvider";
 import { useIsLicensed } from "@/hooks/useIsLicensed";
-import { EventStream } from "@/interfaces/EventStream";
-import { TransText } from "@/i18n/trans-text";
+import { useLocalize } from "@/i18n/use-localize";
+import { EventStream, EventType } from "@/interfaces/EventStream";
+import { sendsEventType } from "@/modules/integrations/event-streaming/eventTypes";
+import {
+  Platform,
+  PLATFORMS,
+} from "@/modules/integrations/event-streaming/platforms";
 import zhMap from "@/i18n/zh-map";
 
-type Platform = "datadog" | "s3" | "firehose" | "generic_http";
-const platformImages: { [key in Platform]?: StaticImageData } = {
-  datadog: datadogLogo,
-  s3: s3Logo,
-  firehose: firehoseLogo,
-  generic_http: genericHttpLogo,
+type Props = {
+  // Count only the integrations that receive this event type.
+  eventType: EventType;
 };
 
-export const EventStreamingCard = () => {
+export const EventStreamingCard = ({ eventType }: Props) => {
   const { permission } = usePermissions();
+  const localize = useLocalize();
   // Event Streaming is a licensed feature; the endpoint is not served on
   // open-source deployments, so skip the call there entirely.
   const { isLicensed } = useIsLicensed();
@@ -34,13 +33,17 @@ export const EventStreamingCard = () => {
     false,
     !!permission?.event_streaming?.read && isLicensed,
   );
-  const activeSettings = eventStreamIntegrations?.find(
-    (integration) => integration.enabled,
-  );
+  const active =
+    eventStreamIntegrations?.filter(
+      (integration) =>
+        integration.enabled &&
+        sendsEventType(integration.event_types, eventType),
+    ) ?? [];
+  const activeSettings = active[0];
 
-  const activityLogo = activeSettings?.platform
-    ? platformImages[activeSettings.platform as keyof typeof platformImages]
-    : datadogLogo;
+  const activityLogo = activeSettings
+    ? PLATFORMS[activeSettings.platform as Platform]?.logo
+    : undefined;
 
   const enabled = activeSettings ? activeSettings.enabled : false;
   const router = useRouter();
@@ -51,7 +54,7 @@ export const EventStreamingCard = () => {
         onClick={() => router.push("/integrations?tab=event-streaming")}
         className={"max-w-[400px]"}
         icon={
-          activeSettings?.enabled ? (
+          activeSettings?.enabled && activityLogo ? (
             <Image
               src={activityLogo as StaticImageData}
               alt={activeSettings.platform}
@@ -61,9 +64,13 @@ export const EventStreamingCard = () => {
             <FileText size={16} />
           )
         }
-        title={zhMap["Event Streaming"] || "Event Streaming"}
+        title={localize((zhMap["Event Streaming"] || "Event Streaming"))}
         action={<FeatureCardStatus enabled={enabled} />}
-        description={zhMap["Stream your activity events to third-party services."] || "Stream your activity events to third-party services."}
+        description={
+          active.length > 1
+            ? localize(`Streaming to ${active.length} destinations.`)
+            : localize((zhMap["Stream your activity events to third-party services."] || "Stream your activity events to third-party services."))
+        }
       />
     </div>
   );

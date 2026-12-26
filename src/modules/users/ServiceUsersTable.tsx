@@ -46,6 +46,7 @@ export const ServiceUsersTableColumns: ColumnDef<User>[] = [
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
     sortingFn: "text",
+    meta: { minWidth: 240 },
     cell: ({ row }) => <ServiceUserNameCell user={row.original} />,
   },
   {
@@ -77,6 +78,7 @@ export const ServiceUsersTableColumns: ColumnDef<User>[] = [
     accessorKey: "id",
     header: "",
     sortingFn: "text",
+    meta: { fit: true },
     cell: ({ row }) => (
       <UserActionCell user={row.original} serviceUser={true} />
     ),
@@ -171,6 +173,8 @@ export default function ServiceUsersTable({
 
   return (
     <DataTable
+      id="service-users"
+      showColumnSettings
       headingTarget={headingTarget}
       isLoading={isLoading}
       text={zhMap["Service Users"] || "Service Users"}
@@ -203,7 +207,7 @@ export default function ServiceUsersTable({
           }
           title={zhMap["Create Service User"] || "Create Service User"}
           description={
-            "It looks like you don't have any service users. Get started by creating a service user."
+            (zhMap["It looks like you don't have any service users. Get started by creating a service user."] || "It looks like you don't have any service users. Get started by creating a service user.")
           }
           button={
             <div className={"flex flex-col"}>

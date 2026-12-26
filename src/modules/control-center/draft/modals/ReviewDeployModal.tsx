@@ -59,8 +59,15 @@ export const ReviewDeployModal = ({
   const { removeWithCascade, previewRemove } = useRemoveChange();
   const { deploy, isDeploying, deployStatus } = useDeployChangeset();
   const assistantBusy = useAgentBusy();
-  const { policies, groups, networks, networkResources, users, peers } =
-    useControlCenterData();
+  const {
+    policies,
+    groups,
+    networks,
+    networkResources,
+    users,
+    peers,
+    exitNodes,
+  } = useControlCenterData();
   const { providers: agentProviders, policies: agentPolicies } =
     useAIProviders();
   const { setResourceNetworkPicker, setInstallModal, setUserDeviceModal } =
@@ -78,6 +85,7 @@ export const ReviewDeployModal = ({
       peers,
       providers: agentProviders,
       agentPolicies,
+      exitNodes,
       draftChanges: changes,
     }),
     [
@@ -89,6 +97,7 @@ export const ReviewDeployModal = ({
       peers,
       agentProviders,
       agentPolicies,
+      exitNodes,
       changes,
     ],
   );
@@ -242,9 +251,9 @@ export const ReviewDeployModal = ({
                 >
                   <AssistantIcon size={13} className={"shrink-0"} />
                   {assistantChangeIds.size === 1
-                    ? "1 change was made by the assistant."
+                    ? (zhMap["1 change was made by the assistant."] || "1 change was made by the assistant.")
                     : `${assistantChangeIds.size} changes were made by the assistant.`}{" "}
-                  Check them before you deploy.
+                  <TransText>Check them before you deploy.</TransText>
                 </div>
               )}
               <Accordion
@@ -302,8 +311,8 @@ export const ReviewDeployModal = ({
             <FullTooltip
               content={
                 assistantBusy
-                  ? "Wait for the assistant to finish before deploying"
-                  : "Resolve issues before deploying"
+                  ? (zhMap["Wait for the assistant to finish before deploying"] || "Wait for the assistant to finish before deploying")
+                  : (zhMap["Resolve issues before deploying"] || "Resolve issues before deploying")
               }
               disabled={!hasIssues && !assistantBusy}
               side={"top"}
@@ -329,7 +338,7 @@ export const ReviewDeployModal = ({
                   )}
                 >
                   <ListTodoIcon size={16} />
-                  Approve & Deploy
+                  <TransText>Approve & Deploy</TransText>
                 </span>
                 {isDeploying && (
                   <span

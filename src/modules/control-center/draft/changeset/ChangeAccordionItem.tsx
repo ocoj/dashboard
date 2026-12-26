@@ -108,7 +108,7 @@ export const ChangeAccordionItem = ({
       children: preview.effects.length ? (
         <ul className={"list-disc pl-5 text-sm text-nb-gray-300 space-y-1"}>
           {preview.effects.map((e) => (
-            <li key={e}>{e}</li>
+            <li key={e}><TransText>{e}</TransText></li>
           ))}
         </ul>
       ) : undefined,

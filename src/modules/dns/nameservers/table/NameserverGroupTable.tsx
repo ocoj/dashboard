@@ -50,7 +50,8 @@ export const NameserverGroupTableColumns: ColumnDef<NameserverGroup>[] = [
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
     sortingFn: "text",
-    cell: ({ row }) => <NameserverNameCell ns={row.original} />,
+    meta: { minWidth: 240 },
+    cell: ({ row }) => <NameserverNameCell ns={row.original} fluid={true} />,
   },
   {
     accessorKey: "description",
@@ -102,6 +103,7 @@ export const NameserverGroupTableColumns: ColumnDef<NameserverGroup>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ cell }) => <NameserverActionCell ns={cell.row.original} />,
   },
 ];
@@ -215,6 +217,8 @@ export default function NameserverGroupTable({
         />
       )}
       <DataTable
+        id={isGroupPage ? "group-nameservers" : "nameservers"}
+        showColumnSettings
         headingTarget={headingTarget}
         isLoading={isLoading}
         text={zhMap["Network Routes"]}
@@ -278,7 +282,7 @@ export default function NameserverGroupTable({
               }
               title={zhMap["Create Nameserver"] || "Create Nameserver"}
               description={
-                "It looks like you don't have any nameservers. Get started by adding one to your network. Select a predefined or add your custom nameservers."
+                (zhMap["It looks like you don't have any nameservers. Get started by adding one to your network. Select a predefined or add your custom nameservers."] || "It looks like you don't have any nameservers. Get started by adding one to your network. Select a predefined or add your custom nameservers.")
               }
               button={
                 <div className={"flex flex-col"}>
@@ -308,7 +312,7 @@ export default function NameserverGroupTable({
                     }
                     target={"_blank"}
                   >
-                    DNS
+                    <TransText>DNS</TransText>
                     <ExternalLinkIcon size={12} />
                   </InlineLink>
                 </>

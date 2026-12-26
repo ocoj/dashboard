@@ -4,8 +4,8 @@ import SquareIcon from "@components/SquareIcon";
 import { DataTable } from "@components/table/DataTable";
 import DataTableHeader from "@components/table/DataTableHeader";
 import DataTableRefreshButton from "@components/table/DataTableRefreshButton";
-import { DataTableRowsPerPage } from "@components/table/DataTableRowsPerPage";
 import GetStartedTest from "@components/ui/GetStartedTest";
+import TextWithTooltip from "@components/ui/TextWithTooltip";
 import { ColumnDef, SortingState } from "@tanstack/react-table";
 import { PlusCircle, ReceiptTextIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -45,6 +45,7 @@ const CustomersTableColumns: ColumnDef<DistributorCustomer>[] = [
     header: ({ column }) => (
       <DataTableHeader column={column}><TransText>Customer</TransText></DataTableHeader>
     ),
+    meta: { minWidth: 240 },
     cell: ({ row }) => <CustomerNameCell customer={row.original} />,
   },
   {
@@ -57,12 +58,18 @@ const CustomersTableColumns: ColumnDef<DistributorCustomer>[] = [
     header: ({ column }) => (
       <DataTableHeader column={column}><TransText>Customer ID</TransText></DataTableHeader>
     ),
+    meta: { minWidth: 150 },
     cell: ({ row }) =>
       row.original.reseller_customer_id ? (
-        <CopyToClipboardText message={`Customer ID copied to clipboard`}>
-          <span className={"text-sm text-nb-gray-300 font-mono"}>
-            {row.original.reseller_customer_id}
-          </span>
+        <CopyToClipboardText
+          message={(zhMap["Customer ID copied to clipboard"] || "Customer ID copied to clipboard")}
+          className={"min-w-0"}
+        >
+          <TextWithTooltip
+            text={row.original.reseller_customer_id}
+            className={"text-sm text-nb-gray-300 font-mono"}
+            fluid={true}
+          />
         </CopyToClipboardText>
       ) : (
         <EmptyRow />
@@ -88,6 +95,7 @@ const CustomersTableColumns: ColumnDef<DistributorCustomer>[] = [
     id: "actions",
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <CustomerActionCell customer={row.original} />,
   },
 ];
@@ -130,6 +138,8 @@ export default function DistributorCustomersTable({
 
   return (
     <DataTable
+      id="distributor-customers"
+      showColumnSettings
       headingTarget={headingTarget}
       useRowId={true}
       text={zhMap["Customers"] || "Customers"}
@@ -153,7 +163,7 @@ export default function DistributorCustomersTable({
           }
           title={zhMap["Add New Customer"] || "Add New Customer"}
           description={
-            "It looks like you don't have any customers yet. Add a new customer to get started."
+            (zhMap["It looks like you don't have any customers yet. Add a new customer to get started."] || "It looks like you don't have any customers yet. Add a new customer to get started.")
           }
           button={<AddCustomerButton />}
           learnMore={<DistributorDocsLink />}
@@ -179,10 +189,6 @@ export default function DistributorCustomersTable({
       {(table) => {
         return (
           <>
-            <DataTableRowsPerPage
-              table={table}
-              disabled={customers?.length == 0}
-            />
             <DataTableRefreshButton
               isDisabled={customers?.length == 0}
               onClick={refreshCustomers}

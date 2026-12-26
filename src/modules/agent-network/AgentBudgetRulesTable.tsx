@@ -60,6 +60,7 @@ function NameCell({ rule }: { rule: AgentBudgetRule }) {
       inactiveDot={"gray"}
       text={rule.name}
       data-testid={rule.name}
+      fluid={true}
     />
   );
 }
@@ -166,9 +167,9 @@ function TokenCapCell({ rule }: { rule: AgentBudgetRule }) {
       content={
         <div className={"text-xs space-y-0.5"}>
           <div className={"font-semibold"}><TransText>Token Limit</TransText></div>
-          <div>· Group: {capDisplay(tl.groupCap, false)}</div>
-          <div>· Individual: {capDisplay(tl.userCap, false)}</div>
-          <div>· Resets every {formatLimitWindow(tl.windowSeconds)}</div>
+          <div><TransText>· Group:</TransText> {capDisplay(tl.groupCap, false)}</div>
+          <div><TransText>· Individual:</TransText> {capDisplay(tl.userCap, false)}</div>
+          <div><TransText>· Resets every</TransText> {formatLimitWindow(tl.windowSeconds)}</div>
         </div>
       }
     >
@@ -188,9 +189,9 @@ function BudgetCapCell({ rule }: { rule: AgentBudgetRule }) {
       content={
         <div className={"text-xs space-y-0.5"}>
           <div className={"font-semibold"}><TransText>Budget Limit</TransText></div>
-          <div>· Group: {capDisplay(bl.groupCapUsd, true)}</div>
-          <div>· Individual: {capDisplay(bl.userCapUsd, true)}</div>
-          <div>· Resets every {formatLimitWindow(bl.windowSeconds)}</div>
+          <div><TransText>· Group:</TransText> {capDisplay(bl.groupCapUsd, true)}</div>
+          <div><TransText>· Individual:</TransText> {capDisplay(bl.userCapUsd, true)}</div>
+          <div><TransText>· Resets every</TransText> {formatLimitWindow(bl.windowSeconds)}</div>
         </div>
       }
     >
@@ -291,7 +292,7 @@ function ActionsCell({
           <DropdownMenuItem onClick={() => toggleBudgetRule(rule.id)}>
             <div className={"flex gap-3 items-center"}>
               <Power size={14} className={"shrink-0"} />
-              {rule.enabled ? "Disable" : "Enable"}
+              {rule.enabled ? (zhMap["Disable"] || "Disable") : (zhMap["Enable"] || "Enable")}
             </div>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -335,6 +336,7 @@ export default function AgentBudgetRulesTable() {
         header: ({ column }) => (
           <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>
         ),
+        meta: { minWidth: 240 },
         cell: ({ row }) => <NameCell rule={row.original} />,
       },
       {
@@ -344,6 +346,7 @@ export default function AgentBudgetRulesTable() {
         header: ({ column }) => (
           <DataTableHeader column={column}><TransText>Enabled</TransText></DataTableHeader>
         ),
+        meta: { fit: true },
         cell: ({ row }) => <EnabledCell rule={row.original} />,
       },
       {
@@ -397,6 +400,7 @@ export default function AgentBudgetRulesTable() {
         id: "actions",
         accessorKey: "id",
         header: "",
+        meta: { fit: true },
         cell: ({ row }) => (
           <ActionsCell rule={row.original} onEdit={(r) => openEdit(r)} />
         ),

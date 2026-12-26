@@ -1,14 +1,15 @@
 import Button from "@components/Button";
 import Card from "@components/Card";
 import { DatePickerWithRange } from "@components/DatePickerWithRange";
+import InlineLink from "@components/InlineLink";
 import Paragraph from "@components/Paragraph";
 import SkeletonTable, {
   SkeletonTableHeader,
 } from "@components/skeletons/SkeletonTable";
 import { DataTable } from "@components/table/DataTable";
+import { defaultPageSize } from "@components/table/DataTablePagination";
 import DataTableRefreshButton from "@components/table/DataTableRefreshButton";
 import DataTableResetFilterButton from "@components/table/DataTableResetFilterButton";
-import { DataTableRowsPerPage } from "@components/table/DataTableRowsPerPage";
 import { TabsTrigger } from "@components/Tabs";
 import NoResults from "@components/ui/NoResults";
 import type { SortingState } from "@tanstack/react-table";
@@ -30,14 +31,13 @@ import {
   TrafficEventDirection,
 } from "@/cloud/traffic-events/interfaces/TrafficEvent";
 import { TrafficEventsDetailRow } from "@/cloud/traffic-events/table/TrafficEventsDetailRow";
+import { TRAFFIC_EVENTS_DOC_LINK } from "@/cloud/traffic-events/TrafficEventSetting";
 import { TrafficEventsInboundOutboundFilter } from "@/cloud/traffic-events/TrafficEventsInboundOutboundFilter";
 import { TrafficEventsTableColumns } from "@/cloud/traffic-events/TrafficEventsTable";
 import { usePeer } from "@/contexts/PeerProvider";
 import { Pagination } from "@/interfaces/Pagination";
 import { useAccount } from "@/modules/account/useAccount";
-import InlineLink from "@components/InlineLink";
 import { TransText } from "@/i18n/trans-text";
-import { TRAFFIC_EVENTS_DOC_LINK } from "@/cloud/traffic-events/TrafficEventSetting";
 import zhMap from "@/i18n/zh-map";
 
 export const TrafficEventsPeerTabContent = () => {
@@ -49,7 +49,7 @@ export const TrafficEventsPeerTabContent = () => {
   const peerId = peer?.id || "";
 
   const [page, setPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(10);
+  const [pageSize, setPageSize] = useState<number>(defaultPageSize);
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const defaultDirection = peer?.user_id
@@ -209,8 +209,8 @@ export const TrafficEventsPeerTabContent = () => {
         <div className={"flex justify-between items-center mb-5"}>
           <div>
             <Paragraph>
-              Here you can see all the {isInbound ? "inbound" : "outbound"}{" "}
-              traffic events for this peer.
+              <TransText>Here you can see all the</TransText> {isInbound ? "inbound" : "outbound"}{" "}
+              <TransText>traffic events for this peer.</TransText>
             </Paragraph>
             <Paragraph>
               <TransText>Learn more about</TransText>{" "}
@@ -343,6 +343,8 @@ const TrafficEventsPeerDetailTable = ({
 
   return (
     <DataTable
+      id="peer-traffic-events"
+      showColumnSettings
       wrapperComponent={Card}
       wrapperProps={{ className: "mt-6 w-full" }}
       headingTarget={headingTarget}
@@ -396,8 +398,8 @@ const TrafficEventsPeerDetailTable = ({
           }
           description={
             isSettingEnabled
-              ? "It looks like you don't have any traffic events. Traffic events will appear here once clients start connecting to your network."
-              : "It looks like you don't have any traffic events. To start receiving traffic events, you need to enable it in your account settings."
+              ? (zhMap["It looks like you don't have any traffic events. Traffic events will appear here once clients start connecting to your network."] || "It looks like you don't have any traffic events. Traffic events will appear here once clients start connecting to your network.")
+              : (zhMap["It looks like you don't have any traffic events. To start receiving traffic events, you need to enable it in your account settings."] || "It looks like you don't have any traffic events. To start receiving traffic events, you need to enable it in your account settings.")
           }
           icon={<ArrowLeftRightIcon size={20} className={"text-nb-gray-200"} />}
         >
@@ -441,11 +443,6 @@ const TrafficEventsPeerDetailTable = ({
               }}
             />
           )}
-
-          <DataTableRowsPerPage
-            table={table}
-            disabled={!events || events?.length == 0}
-          />
 
           <DataTableRefreshButton
             isDisabled={!events || events?.length == 0}

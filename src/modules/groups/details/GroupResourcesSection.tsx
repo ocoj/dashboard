@@ -2,7 +2,6 @@ import Button from "@components/Button";
 import Card from "@components/Card";
 import { DataTable } from "@components/table/DataTable";
 import DataTableHeader from "@components/table/DataTableHeader";
-import { DataTableRowsPerPage } from "@components/table/DataTableRowsPerPage";
 import { ENABLED_COLUMN_CLASS } from "@components/table/enabledColumnClass";
 import NoResults from "@components/ui/NoResults";
 import { ColumnDef, SortingState } from "@tanstack/react-table";
@@ -35,11 +34,12 @@ const GroupResourcesColumns: ColumnDef<NetworkResourceWithNetwork>[] = [
   {
     id: "name",
     accessorKey: "name",
+    meta: { minWidth: 280 },
     header: ({ column }) => {
       return <DataTableHeader column={column}><TransText>Resource</TransText></DataTableHeader>;
     },
     cell: ({ row }) => {
-      return <ResourceNameCell resource={row.original} />;
+      return <ResourceNameCell resource={row.original} fluid />;
     },
   },
   {
@@ -62,7 +62,7 @@ const GroupResourcesColumns: ColumnDef<NetworkResourceWithNetwork>[] = [
     id: "enabled",
     accessorKey: "enabled",
     enableSorting: false,
-    meta: { className: ENABLED_COLUMN_CLASS.xl },
+    meta: { className: ENABLED_COLUMN_CLASS.xl, fit: true },
     header: ({ column }) => {
       return (
         <DataTableHeader column={column} sorting={false}>
@@ -104,6 +104,7 @@ const GroupResourcesColumns: ColumnDef<NetworkResourceWithNetwork>[] = [
     id: "actions",
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => {
       return <ResourceActionCell resource={row.original} />;
     },
@@ -128,6 +129,8 @@ export const GroupResourcesSection = ({
     <NetworkAccessControlProvider>
       <GroupDetailsTableContainer>
         <DataTable
+          id="group-resources"
+          showColumnSettings
           wrapperComponent={Card}
           wrapperProps={{ className: "mt-6 pb-2 w-full" }}
           sorting={sorting}
@@ -166,7 +169,7 @@ export const GroupResourcesSection = ({
                     className={"mt-4"}
                     onClick={() => router.push("/networks")}
                   >
-                    "Go to Networks"
+                    <TransText>"Go to Networks"</TransText>
                     <ArrowUpRightIcon size={16} />
                   </Button>
                 </>
@@ -178,14 +181,7 @@ export const GroupResourcesSection = ({
             id: false,
           }}
           paginationPaddingClassName={"px-0 pt-8"}
-        >
-          {(table) => (
-            <DataTableRowsPerPage
-              table={table}
-              disabled={!resources || resources?.length == 0}
-            />
-          )}
-        </DataTable>
+        />
       </GroupDetailsTableContainer>
     </NetworkAccessControlProvider>
   );

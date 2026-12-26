@@ -47,7 +47,8 @@ export const NetworkTableColumns: ColumnDef<Network>[] = [
       <DataTableHeader column={column}><TransText>Network</TransText></DataTableHeader>
     ),
     sortingFn: "text",
-    cell: ({ row }) => <NetworkNameCell network={row.original} />,
+    meta: { minWidth: 220, className: "group/name-cell" },
+    cell: ({ row }) => <NetworkNameCell network={row.original} fluid={true} />,
   },
   {
     accessorKey: "description",
@@ -83,6 +84,7 @@ export const NetworkTableColumns: ColumnDef<Network>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <NetworkActionCell network={row.original} />,
   },
 ];
@@ -148,6 +150,8 @@ export default function NetworksTable({
       <NetworkAccessControlProvider>
         <NetworkProvider>
           <DataTable
+            id="networks"
+            showColumnSettings
             headingTarget={headingTarget}
             isLoading={isLoading}
             text={zhMap["Networks"]}
@@ -182,7 +186,7 @@ export default function NetworksTable({
                 }
                 title={zhMap["Create New Network"] || "Create New Network"}
                 description={
-                  "It looks like you don't have any networks. Access internal resources in your LANs and VPC by adding a network."
+                  (zhMap["It looks like you don't have any networks. Access internal resources in your LANs and VPC by adding a network."] || "It looks like you don't have any networks. Access internal resources in your LANs and VPC by adding a network.")
                 }
                 button={
                   <div className={"gap-x-4 flex items-center justify-center"}>

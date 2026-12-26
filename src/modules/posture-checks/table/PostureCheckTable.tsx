@@ -51,7 +51,10 @@ const Columns: ColumnDef<PostureCheck>[] = [
     header: ({ column }) => {
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
-    cell: ({ row }) => <PostureCheckNameCell check={row.original} />,
+    meta: { minWidth: 240 },
+    cell: ({ row }) => (
+      <PostureCheckNameCell check={row.original} fluid={true} />
+    ),
   },
   {
     id: "active",
@@ -77,6 +80,7 @@ const Columns: ColumnDef<PostureCheck>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <PostureCheckActionCell check={row.original} />,
   },
 ];
@@ -168,7 +172,7 @@ export default function PostureCheckTable({
 
       <LockedFeatureInfoCard
         className={"px-4 sm:px-6 md:px-8 mt-0 mb-8"}
-        featureText={"Posture Checks"}
+        featureText={(zhMap["Posture Checks"] || "Posture Checks")}
         feature={"POSTURE_CHECKS"}
       />
 
@@ -178,6 +182,8 @@ export default function PostureCheckTable({
       >
         <PoliciesProvider>
           <DataTable
+            id="posture-checks"
+            showColumnSettings
             headingTarget={headingTarget}
             isLoading={isLoading}
             text={zhMap["Posture Check"]}

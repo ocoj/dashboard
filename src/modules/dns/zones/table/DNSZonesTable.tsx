@@ -50,7 +50,8 @@ export const DNSZonesColumns: ColumnDef<DNSZone>[] = [
       <DataTableHeader column={column}><TransText>Zone</TransText></DataTableHeader>
     ),
     sortingFn: "text",
-    cell: ({ row }) => <DNSZonesNameCell zone={row.original} />,
+    meta: { minWidth: 240 },
+    cell: ({ row }) => <DNSZonesNameCell zone={row.original} fluid={true} />,
   },
   {
     accessorKey: "enabled",
@@ -81,11 +82,13 @@ export const DNSZonesColumns: ColumnDef<DNSZone>[] = [
     header: ({ column }) => (
       <DataTableHeader column={column}><TransText>Search Domain</TransText></DataTableHeader>
     ),
+    meta: { fit: true },
     cell: ({ row }) => <DNSZonesSearchDomainCell zone={row.original} />,
   },
   {
     accessorKey: "id",
     header: () => "",
+    meta: { fit: true },
     cell: ({ row }) => <DNSZonesActionCell zone={row.original} />,
   },
   {
@@ -207,6 +210,8 @@ export default function DNSZonesTable({
 
   return (
     <DataTable
+      id={isGroupPage ? "group-dns-zones" : "dns-zones"}
+      showColumnSettings
       headingTarget={headingTarget}
       isLoading={isLoading}
       text={zhMap["DNS Zones"]}
@@ -237,10 +242,10 @@ export default function DNSZonesTable({
         const hasRecords = (zone?.records?.length ?? 0) > 0;
         if (!hasRecords) return;
         return (
-          <>
+          <div className={"w-0 min-w-full"}>
             <DNSRecordsTable zone={zone} />
             <div className={"h-2 w-full bg-nb-gray-960"}></div>
-          </>
+          </div>
         );
       }}
       getStartedCard={
@@ -267,7 +272,7 @@ export default function DNSZonesTable({
             }
             title={zhMap["Create New Zone"] || "Create New Zone"}
             description={
-              "It looks like you don't have any zones. Control domain name resolution for your network by adding a zone."
+              (zhMap["It looks like you don't have any zones. Control domain name resolution for your network by adding a zone."] || "It looks like you don't have any zones. Control domain name resolution for your network by adding a zone.")
             }
             button={
               <div className={"gap-x-4 flex items-center justify-center"}>

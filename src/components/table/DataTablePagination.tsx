@@ -10,6 +10,23 @@ import {
 import zhMap from "@/i18n/zh-map";
 import { TransText } from "@/i18n/trans-text";
 
+export const pageSizeOptions = [25, 50, 100, 250, 500];
+
+export const defaultPageSize = 25;
+
+/**
+ * A saved page size that is no longer offered, like an old 10 or 1000,
+ * moves to the closest option.
+ * A table's own initial size stays, even off the list:
+ * some show every row at once by passing their row count.
+ */
+export function normalizePageSize(size: number, initialSize: number): number {
+  if (size === initialSize || pageSizeOptions.includes(size)) return size;
+  return pageSizeOptions.reduce((closest, option) =>
+    Math.abs(option - size) < Math.abs(closest - size) ? option : closest,
+  );
+}
+
 interface DataTablePaginationProps<TData> {
   table: Table<TData>;
   text?: string;

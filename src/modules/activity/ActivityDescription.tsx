@@ -10,6 +10,7 @@ import RoundedFlag from "@/assets/countries/RoundedFlag";
 import { useCountries } from "@/contexts/CountryProvider";
 import { ActivityEvent } from "@/interfaces/ActivityEvent";
 import { TransText } from "@/i18n/trans-text";
+import zhMap from "@/i18n/zh-map";
 
 type Props = {
   event: ActivityEvent;
@@ -782,7 +783,7 @@ export default function ActivityDescription({ event }: Props) {
       <div className={"inline"}>
         <TransText>Peer</TransText> <Value>{m.peer_name}</Value> <TransText>exposed service</TransText>{" "}
         <Value>{m.domain}</Value> <TransText>with auth</TransText>{" "}
-        <Value>{m.auth ? "Enabled" : "Disabled"}</Value>
+        <Value>{m.auth ? (zhMap["Enabled"] || "Enabled") : (zhMap["Disabled"] || "Disabled")}</Value>
       </div>
     );
 
@@ -851,6 +852,27 @@ export default function ActivityDescription({ event }: Props) {
       <div className={"inline"}>
         <TransText>Routing peer updated from network</TransText>{"  "}
         <Value>{m.network_name}</Value>
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.create")
+    return (
+      <div className={"inline"}>
+        <TransText>Exit node</TransText> <Value>{m.name}</Value> <TransText>created</TransText>
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.update")
+    return (
+      <div className={"inline"}>
+        <TransText>Exit node</TransText> <Value>{m.name}</Value> <TransText>updated</TransText>
+      </div>
+    );
+
+  if (event.activity_code == "exit.node.delete")
+    return (
+      <div className={"inline"}>
+        <TransText>Exit node</TransText> <Value>{m.name}</Value> <TransText>deleted</TransText>
       </div>
     );
 
@@ -939,7 +961,7 @@ export default function ActivityDescription({ event }: Props) {
       <div className={"inline"}>
         <TransText>Service</TransText> <Value>{m.domain}</Value> <TransText>in cluster</TransText>{" "}
         <Value>{m.proxy_cluster}</Value> <TransText>was created with authentication</TransText>{" "}
-        <Value>{m.auth ? "Enabled" : "Disabled"}</Value>
+        <Value>{m.auth ? (zhMap["Enabled"] || "Enabled") : (zhMap["Disabled"] || "Disabled")}</Value>
       </div>
     );
 
@@ -948,7 +970,7 @@ export default function ActivityDescription({ event }: Props) {
       <div className={"inline"}>
         <TransText>Service</TransText> <Value>{m.domain}</Value> <TransText>in cluster</TransText>{" "}
         <Value>{m.proxy_cluster}</Value> <TransText>was updated with authentication</TransText>{" "}
-        <Value>{m.auth ? "Enabled" : "Disabled"}</Value>
+        <Value>{m.auth ? (zhMap["Enabled"] || "Enabled") : (zhMap["Disabled"] || "Disabled")}</Value>
       </div>
     );
 
@@ -1117,7 +1139,7 @@ function PeerConnectionInfo({ meta }: { meta: any }) {
   return hasMeta ? (
     <>
       {" "}
-      from{" "}
+      <TransText>from</TransText>{" "}
       {meta?.location_connection_ip && (
         <Value>{meta?.location_connection_ip}</Value>
       )}{" "}

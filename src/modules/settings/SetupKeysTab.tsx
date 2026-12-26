@@ -38,7 +38,7 @@ export default function SetupKeysTab() {
   return (
     <Tabs.Content value={"setup-keys"} className={"w-full"}>
       <div className={"p-default py-6"}>
-        <h1><TransText>Setup Keys</TransText></h1>
+        <h1 className={"mt-0"}><TransText>Setup Keys</TransText></h1>
         <Paragraph>
           <TransText>Setup keys are pre-authentication keys that allow to register new machines in your network.</TransText>{" "}
           <InlineLink

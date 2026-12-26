@@ -28,6 +28,7 @@ const GroupPeersTable = lazy(() => import("@/modules/peer/MinimalPeersTable"));
 const GroupPeersTableColumns: ColumnDef<Peer>[] = [
   {
     id: "select",
+    meta: { fit: true },
     header: ({ table }) => (
       <div className={"min-w-[20px] max-w-[20px]"}>
         <Checkbox
@@ -56,7 +57,8 @@ const GroupPeersTableColumns: ColumnDef<Peer>[] = [
       return <DataTableHeader column={column}><TransText>Name</TransText></DataTableHeader>;
     },
     sortingFn: "text",
-    cell: ({ row }) => <PeerNameCell peer={row.original} />,
+    meta: { minWidth: 280, className: "group/name-cell" },
+    cell: ({ row }) => <PeerNameCell peer={row.original} fluid={true} />,
   },
   {
     id: "connected",
@@ -80,7 +82,8 @@ const GroupPeersTableColumns: ColumnDef<Peer>[] = [
     header: ({ column }) => {
       return <DataTableHeader column={column}><TransText>Address</TransText></DataTableHeader>;
     },
-    cell: ({ row }) => <PeerAddressCell peer={row.original} />,
+    meta: { minWidth: 300 },
+    cell: ({ row }) => <PeerAddressCell peer={row.original} fluid={true} />,
   },
   {
     accessorKey: "last_seen",
@@ -101,6 +104,7 @@ const GroupPeersTableColumns: ColumnDef<Peer>[] = [
     id: "remove_from_group",
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <GroupPeersRemoveCell peer={row.original} />,
   },
 ];
@@ -140,7 +144,7 @@ export const GroupPeersSection = ({ peers, isLoading = true }: Props) => {
                   onClick={() => setOpen(true)}
                 >
                   <PlusCircle size={16} />
-                  "Assign Peers"
+                  <TransText>"Assign Peers"</TransText>
                 </Button>
               </div>
             )}
@@ -158,7 +162,7 @@ export const GroupPeersSection = ({ peers, isLoading = true }: Props) => {
                 <>
                   <FullTooltip
                     content={
-                      <span className={"text-xs"}>"Remove Peers from Group"</span>
+                      <span className={"text-xs"}><TransText>"Remove Peers from Group"</TransText></span>
                     }
                   >
                     <Button
@@ -205,7 +209,7 @@ export const GroupPeersSection = ({ peers, isLoading = true }: Props) => {
                       onClick={() => setOpen(true)}
                     >
                       <PlusCircle size={16} />
-                      "Assign Peers"
+                      <TransText>"Assign Peers"</TransText>
                     </Button>
                   )}
                 </div>

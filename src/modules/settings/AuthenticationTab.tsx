@@ -29,6 +29,7 @@ import {
   KeyRound,
   ShieldUserIcon,
   TimerResetIcon,
+  UsersRoundIcon,
 } from "lucide-react";
 import React, { useState } from "react";
 import { useSWRConfig } from "swr";
@@ -92,6 +93,11 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
     }
   });
 
+  // Account picker on peer SSO login
+  const [selectAccount, setSelectAccount] = useState<boolean>(
+    account.settings?.peer_login_select_account_enabled ?? false,
+  );
+
   // Peer Expiration
   const [
     loginExpiration,
@@ -132,6 +138,7 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
     peerInactivityExpiresIn,
     peerInactivityExpireInterval,
     isLocalMFAEnabled,
+    selectAccount,
   ]);
 
   const saveChanges = async () => {
@@ -159,6 +166,7 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
               user_approval_required: userApprovalRequired,
             },
             local_mfa_enabled: isLocalMFAEnabled,
+            peer_login_select_account_enabled: selectAccount,
           },
         } as Account)
         .then(() => {
@@ -173,6 +181,7 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
             peerInactivityExpiresIn,
             peerInactivityExpireInterval,
             isLocalMFAEnabled,
+            selectAccount,
           ]);
         }),
       loadingMessage: "Saving the authentication settings...",
@@ -216,16 +225,15 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
           <FullTooltip
             content={
               <div className={"text-xs max-w-sm"}>
-                Peer approval is disabled because the {activeIntegrationName}{" "}
-                integration is enabled. If you want to enable peer approval,
-                please disable first the {activeIntegrationName} integration.
+                <TransText>Peer approval is disabled because the</TransText> {activeIntegrationName}{" "}
+                <TransText>integration is enabled. If you want to enable peer approval, please disable first the</TransText> {activeIntegrationName} integration.
               </div>
             }
             disabled={!isAnyIntegrationEnabled}
           >
             <div className={"w-full"} data-auth-setting={"peer-approval"}>
               <LockedFeatureBadge
-                featureText={"Peer approval"}
+                featureText={(zhMap["Peer approval"] || "Peer approval")}
                 feature={"DEVICE_APPROVALS"}
                 disabled={peerApproval}
               >
@@ -379,6 +387,30 @@ export default function AuthenticationTab({ account }: Readonly<Props>) {
                 }
               />
             </div>
+          </div>
+
+          <div
+            className={"flex flex-col"}
+            data-auth-setting={"peer-login-select-account"}
+          >
+            <FancyToggleSwitch
+              value={selectAccount}
+              onChange={setSelectAccount}
+              data-testid={"peer-login-select-account"}
+              label={
+                <>
+                  <UsersRoundIcon size={15} />
+                  <TransText>Show Account Picker on Peer Login</TransText>
+                </>
+              }
+              helpText={
+                <>
+                  <TransText>Let users pick their account at the identity provider</TransText> <br />
+                  <TransText>instead of pre-filling it. Required for Microsoft Entra ID.</TransText>
+                </>
+              }
+              disabled={!permission.settings.update}
+            />
           </div>
         </div>
       </div>

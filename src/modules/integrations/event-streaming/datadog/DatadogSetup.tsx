@@ -26,11 +26,16 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { useSWRConfig } from "swr";
 import datadogLogo from "@/assets/integrations/datadog.png";
-import { EventStream } from "@/interfaces/EventStream";
+import { EventStream, EventType } from "@/interfaces/EventStream";
 import {
   DatadogApiKeysPage,
   DatadogRegions,
 } from "@/modules/integrations/event-streaming/datadog/DatadogRegions";
+import {
+  fromApiEventTypes,
+  toApiEventTypes,
+} from "@/modules/integrations/event-streaming/eventTypes";
+import { StreamFields } from "@/modules/integrations/event-streaming/EventTypesSelector";
 import { IntegrationModalHeader } from "@/modules/integrations/IntegrationModalHeader";
 import { TransText } from "@/i18n/trans-text";
 import zhMap from "@/i18n/zh-map";
@@ -88,6 +93,10 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
   const [apiKey, setApiKey] = useState("");
   const [apiUrl, setApiUrl] = useState(datadogRegions[0].value);
   const [step, setStep] = useState(1);
+  const [name, setName] = useState("Datadog");
+  const [eventTypes, setEventTypes] = useState<EventType[]>(
+    fromApiEventTypes(),
+  );
 
   const apiKeyEntered = apiKey.length > 0 && apiKey != "";
   const apiUrlEntered = apiUrl.length > 0 && apiUrl != "";
@@ -109,6 +118,8 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             api_url: apiUrl,
           },
           enabled: true,
+          event_types: toApiEventTypes(eventTypes),
+          name: name.trim() || "Datadog",
         })
         .then(() => {
           mutate("/integrations/event-streaming");
@@ -132,7 +143,7 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
         image={datadogLogo}
         title={zhMap["Connect NetBird with Datadog"] || "Connect NetBird with Datadog"}
         description={
-          "Start streaming your NetBird audit & traffic events to Datadog. Follow the steps below to get started."
+          (zhMap["Start streaming your NetBird audit & traffic events to Datadog. Follow the steps below to get started."] || "Start streaming your NetBird audit & traffic events to Datadog. Follow the steps below to get started.")
         }
       />
 
@@ -143,7 +154,7 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             <TransText>Select your Datadog region</TransText>
           </p>
           <p className={"mb-3 mt-2"}>
-            To identify which region you are on please check out the{" "}
+            <TransText>To identify which region you are on please check out the</TransText>{" "}
             <InlineLink
               href={"https://docs.datadoghq.com/getting_started/site/"}
               target={"_blank"}
@@ -173,6 +184,12 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             />
           </div>
 
+          <StreamFields
+            name={name}
+            onNameChange={setName}
+            eventTypes={eventTypes}
+            onEventTypesChange={setEventTypes}
+          />
           <div className={"mb-3"}></div>
         </div>
       )}
@@ -197,15 +214,15 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             </Steps.Step>
             <Steps.Step step={2}>
               <p className={"font-normal"}>
-                <TransText>Click</TransText> <Mark>+ New Key</Mark>
-                at the top
+                <TransText>Click</TransText> <Mark><TransText>+ New Key</TransText></Mark>
+                <TransText>at the top</TransText>
               </p>
             </Steps.Step>
             <Steps.Step step={3}>
               <p className={"font-normal"}>
-                Give it a descriptive name like{" "}
+                <TransText>Give it a descriptive name like</TransText>{" "}
                 <Mark copy><TransText>NetBird Activity Events</TransText></Mark>
-                and click <Mark><TransText>Create Key</TransText></Mark>
+                <TransText>and click</TransText> <Mark><TransText>Create Key</TransText></Mark>
                 <Tooltip>
                   <TooltipTrigger>
                     <InfoIcon
@@ -217,7 +234,7 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
                   </TooltipTrigger>
                   <TooltipContent>
                     <p className={"max-w-[200px] text-xs"}>
-                      {`When creating a new Datadog API key, it could take up to 5 minutes for the key to be available for use.`}
+                      {(zhMap["When creating a new Datadog API key, it could take up to 5 minutes for the key to be available for use."] || "When creating a new Datadog API key, it could take up to 5 minutes for the key to be available for use.")}
                     </p>
                   </TooltipContent>
                 </Tooltip>

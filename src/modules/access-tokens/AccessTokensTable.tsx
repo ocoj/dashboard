@@ -90,7 +90,9 @@ export default function AccessTokensTable({ user }: Readonly<Props>) {
       <Card className={"mt-5 w-full"}>
         {tokens && tokens.length > 0 ? (
           <DataTable
-            text={zhMap["Access Tokens"]}
+            id="access-tokens"
+            showColumnSettings
+            text={zhMap["Access Tokens"] || "Access Tokens"}
             tableClassName={"mt-0"}
             minimal={true}
             showSearchAndFilters={false}
@@ -106,7 +108,7 @@ export default function AccessTokensTable({ user }: Readonly<Props>) {
               className={"py-3"}
               title={zhMap["No access tokens"] || "No access tokens"}
               description={
-                "You don't have any access tokens yet. You can add a token to access the NetBird API."
+                (zhMap["You don't have any access tokens yet. You can add a token to access the NetBird API."] || "You don't have any access tokens yet. You can add a token to access the NetBird API.")
               }
               icon={<IconApi size={20} className={"text-nb-gray-300"} />}
             />

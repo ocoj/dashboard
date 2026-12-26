@@ -27,12 +27,17 @@ import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import { useSWRConfig } from "swr";
 import firehoseLogo from "@/assets/integrations/firehose.png";
-import { EventStream } from "@/interfaces/EventStream";
+import { EventStream, EventType } from "@/interfaces/EventStream";
 import { AmazonRegions } from "@/modules/integrations/event-streaming/amazon/AmazonRegions";
 import {
   exampleAwsAccessKeyId,
   exampleAwsSecretAccessKey,
 } from "@/modules/integrations/event-streaming/amazon/exampleCredentials";
+import {
+  fromApiEventTypes,
+  toApiEventTypes,
+} from "@/modules/integrations/event-streaming/eventTypes";
+import { StreamFields } from "@/modules/integrations/event-streaming/EventTypesSelector";
 import { IntegrationModalHeader } from "@/modules/integrations/IntegrationModalHeader";
 import { TransText } from "@/i18n/trans-text";
 import zhMap from "@/i18n/zh-map";
@@ -100,6 +105,10 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
   const [streamName, setStreamName] = useState("");
   const [region, setRegion] = useState(firehoseRegions[0].value);
   const [step, setStep] = useState(1);
+  const [name, setName] = useState("Amazon Data Firehose");
+  const [eventTypes, setEventTypes] = useState<EventType[]>(
+    fromApiEventTypes(),
+  );
 
   const secretKeyEntered = secretKey.length > 0 && secretKey != "";
   const accessKeyEntered = accessKey.length > 0 && accessKey != "";
@@ -123,6 +132,8 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             region: selectedRegion,
           },
           enabled: true,
+          event_types: toApiEventTypes(eventTypes),
+          name: name.trim() || "Amazon Data Firehose",
         })
         .then(() => {
           mutate("/integrations/event-streaming");
@@ -146,7 +157,7 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
         image={firehoseLogo}
         title={zhMap["Connect NetBird with Amazon Data Firehose"] || "Connect NetBird with Amazon Data Firehose"}
         description={
-          "Start streaming your NetBird audit & traffic events to Amazon Data Firehose. Follow the steps below to get started."
+          (zhMap["Start streaming your NetBird audit & traffic events to Amazon Data Firehose. Follow the steps below to get started."] || "Start streaming your NetBird audit & traffic events to Amazon Data Firehose. Follow the steps below to get started.")
         }
       />
 
@@ -188,6 +199,12 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             />
           </div>
 
+          <StreamFields
+            name={name}
+            onNameChange={setName}
+            eventTypes={eventTypes}
+            onEventTypesChange={setEventTypes}
+          />
           <div className={"mb-3"}></div>
         </div>
       )}
@@ -240,7 +257,7 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
                   </TooltipTrigger>
                   <TooltipContent>
                     <p className={"max-w-[200px] text-xs"}>
-                      {`You can transform and convert the event messages to fit your needs.`}
+                      {(zhMap["You can transform and convert the event messages to fit your needs."] || "You can transform and convert the event messages to fit your needs.")}
                     </p>
                   </TooltipContent>
                 </Tooltip>
@@ -286,12 +303,12 @@ export function SetupContent({ onSuccess }: Readonly<ModalProps>) {
             </Steps.Step>
             <Steps.Step step={2}>
               <p>
-                Create an IAM User (for details see the{" "}
+                <TransText>Create an IAM User (for details see the</TransText>{" "}
                 <InlineLink href={iamDocsURL} target={"_blank"}>
                   <TransText>Amazon Docs</TransText>
                   <ExternalLinkIcon size={12} />
                 </InlineLink>
-                )
+                <TransText>)</TransText>
               </p>
             </Steps.Step>
             <Steps.Step step={3}>

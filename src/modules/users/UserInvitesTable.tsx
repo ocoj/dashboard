@@ -192,7 +192,6 @@ function InviteGroupCell({ invite }: { invite: UserInvite }) {
     <MultipleGroups
       groups={foundGroups}
       label={zhMap["Auto-assigned Groups"] || "Auto-assigned Groups"}
-      countOnly={true}
     />
   );
 }
@@ -358,7 +357,7 @@ function InviteActionCell({ invite }: { invite: UserInvite }) {
 
           <div className={"px-8 pb-6"}>
             <Code
-              message={"Invite link was copied to your clipboard!"}
+              message={(zhMap["Invite link was copied to your clipboard!"] || "Invite link was copied to your clipboard!")}
               codeToCopy={getInviteFullUrl()}
             >
               <span className="break-all whitespace-normal block">
@@ -369,7 +368,7 @@ function InviteActionCell({ invite }: { invite: UserInvite }) {
               <Paragraph
                 className={"mt-3 text-xs text-nb-gray-400 text-center"}
               >
-                Expires on{" "}
+                <TransText>Expires on</TransText>{" "}
                 {new Date(regeneratedData.invite_expires_at).toLocaleString()}
               </Paragraph>
             )}
@@ -381,7 +380,7 @@ function InviteActionCell({ invite }: { invite: UserInvite }) {
               onClick={handleCopyAndClose}
             >
               <CopyIcon size={14} />
-              Copy & Close
+              <TransText>Copy & Close</TransText>
             </Button>
           </ModalFooter>
         </ModalContent>
@@ -613,7 +612,7 @@ export default function UserInvitesTable({
           }
           title={zhMap["No Pending Invites"] || "No Pending Invites"}
           description={
-            "There are no pending invites. Create an invite to add users to your network."
+            (zhMap["There are no pending invites. Create an invite to add users to your network."] || "There are no pending invites. Create an invite to add users to your network.")
           }
           button={
             <div className={"flex flex-col items-center justify-center"}>

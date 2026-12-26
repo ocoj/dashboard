@@ -52,7 +52,10 @@ const ReverseProxyColumns: ColumnDef<ReverseProxy>[] = [
       return <DataTableHeader column={column}><TransText>Domain</TransText></DataTableHeader>;
     },
     sortingFn: "text",
-    cell: ({ row }) => <ReverseProxyNameCell reverseProxy={row.original} />,
+    meta: { minWidth: 270 },
+    cell: ({ row }) => (
+      <ReverseProxyNameCell reverseProxy={row.original} fluid={true} />
+    ),
   },
   {
     accessorKey: "mode",
@@ -89,6 +92,7 @@ const ReverseProxyColumns: ColumnDef<ReverseProxy>[] = [
   {
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => <ReverseProxyActionCell reverseProxy={row.original} />,
   },
   {
@@ -222,7 +226,7 @@ export default function ReverseProxyTable({ headingTarget }: Readonly<Props>) {
           }
           title={zhMap["Create Services"] || "Create Services"}
           description={
-            "Expose your internal services securely through NetBird's reverse proxy with automatic TLS and optional authentication to protect your services."
+            (zhMap["Expose your internal services securely through NetBird's reverse proxy with automatic TLS and optional authentication to protect your services."] || "Expose your internal services securely through NetBird's reverse proxy with automatic TLS and optional authentication to protect your services.")
           }
           button={
             <Button

@@ -49,13 +49,16 @@ const NetworkRouterColumns: ColumnDef<NetworkRouter>[] = [
       return <DataTableHeader column={column}><TransText>Peer</TransText></DataTableHeader>;
     },
     sortingFn: "text",
-    cell: ({ row }) => <NetworkRoutingPeerName router={row.original} />,
+    meta: { minWidth: 280, className: "group/name-cell" },
+    cell: ({ row }) => (
+      <NetworkRoutingPeerName router={row.original} fluid={true} />
+    ),
   },
   {
     id: ENABLED_COLUMN_ID,
     accessorKey: "enabled",
     enableSorting: false,
-    meta: { className: ENABLED_COLUMN_CLASS.xl },
+    meta: { className: ENABLED_COLUMN_CLASS.xl, fit: true },
     header: ({ column }) => {
       return (
         <DataTableHeader column={column} sorting={false}>
@@ -87,6 +90,7 @@ const NetworkRouterColumns: ColumnDef<NetworkRouter>[] = [
     id: "actions",
     accessorKey: "id",
     header: "",
+    meta: { fit: true },
     cell: ({ row }) => {
       return <RoutingPeersActionCell router={row.original} />;
     },
@@ -145,6 +149,8 @@ export default function NetworkRoutingPeersTable({
 
   return (
     <DataTable
+      id="network-routing-peers"
+      showColumnSettings
       wrapperComponent={Card}
       wrapperProps={{ className: "mt-6 pb-2 w-full" }}
       headingTarget={headingTarget}
