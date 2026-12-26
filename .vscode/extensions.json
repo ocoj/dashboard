@@ -1,5 +1,15 @@
 {
   "recommendations": [
-    "lydanne.i18n-ally-next"
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-playwright.playwright",
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-ssh",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "Gruntfuggly.todo-tree",
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github",
+    "MS-CEINTL.vscode-language-pack-zh-hans"
   ]
 }

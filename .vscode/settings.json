@@ -1,10 +1,52 @@
 {
-  "i18n-ally.localesPaths": ["src/i18n/messages"],
-  "i18n-ally.keystyle": "nested",
-  "i18n-ally.sourceLanguage": "en",
-  "i18n-ally.displayLanguage": "zh",
-  "i18n-ally.enabledFrameworks": ["next-intl"],
-  "i18n-ally.namespace": true,
-  "i18n-ally.pathMatcher": "{locale}.ts",
-  "i18n-ally.sortKeys": true
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/out": true,
+    "**/coverage": true,
+    "**/storybook-static": true,
+    "**/playwright-report": true,
+    "**/test-results": true
+  },
+  "search.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/out": true,
+    "**/coverage": true,
+    "**/storybook-static": true,
+    "**/playwright-report": true,
+    "**/test-results": true,
+    "**/package-lock.json": true
+  },
+  "files.watcherExclude": {
+    "**/.next/**": true,
+    "**/node_modules/**": true,
+    "**/out/**": true,
+    "**/coverage/**": true,
+    "**/storybook-static/**": true,
+    "**/playwright-report/**": true,
+    "**/test-results/**": true
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  }
 }

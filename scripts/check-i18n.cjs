@@ -26,6 +26,14 @@ delete require.cache[tmp];
 const zhMap = require(tmp);
 const keys = new Set(Object.keys(zhMap));
 
+// Intentional English values (product names, identifiers, sample data) are
+// listed here instead of adding dummy self-mapped entries to zh-map.
+const exemptionsPath = path.join(__dirname, "i18n-exemptions.json");
+const exemptions = fs.existsSync(exemptionsPath)
+  ? JSON.parse(fs.readFileSync(exemptionsPath, "utf8"))
+  : {};
+const exemptionSet = new Set(exemptions.missing || []);
+
 // ---- walk ---------------------------------------------------------------
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -53,6 +61,7 @@ const decode = (s) =>
 const norm = (s) => decode(s).replace(/\s+/g, " ").trim();
 
 const missing = new Map(); // text -> [files]
+const exempted = new Map(); // text -> [files]
 const used = new Map(); // text -> [files]
 
 function add(map, text, file) {
@@ -80,15 +89,29 @@ for (const file of walk(SRC)) {
 }
 
 for (const [text, files] of used) {
-  if (!keys.has(text)) missing.set(text, files);
+  if (!keys.has(text)) {
+    if (exemptionSet.has(text)) exempted.set(text, files);
+    else missing.set(text, files);
+  }
 }
 
 console.log(`zh-map entries: ${keys.size}`);
 console.log(`referenced strings: ${used.size}`);
-console.log(`missing translations: ${missing.size}`);
+console.log(
+  `missing translations: ${missing.size} (exempted: ${exempted.size})`,
+);
 if (missing.size) {
   console.log("\n--- MISSING ---");
   for (const [text, files] of [...missing].sort((a, b) => a[0].localeCompare(b[0]))) {
     console.log(`${JSON.stringify(text)}\t${files.length}x\t${files[0]}`);
   }
 }
+
+if (exempted.size) {
+  console.log("\n--- EXEMPTED ---");
+  for (const [text, files] of [...exempted].sort((a, b) => a[0].localeCompare(b[0]))) {
+    console.log(`${JSON.stringify(text)}\t${files.length}x\t${files[0]}`);
+  }
+}
+
+process.exitCode = missing.size ? 1 : 0;

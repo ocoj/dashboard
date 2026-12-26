@@ -23,7 +23,13 @@
     "test:ci": "cross-env APP_ENV=test next build && npx playwright test --config=e2e/playwright.config.ts",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
-    "test:visual": ".storybook/visual-regression/run.sh"
+    "test:visual": ".storybook/visual-regression/run.sh",
+    "i18n:check": "node scripts/check-i18n.cjs",
+    "i18n:placeholders": "node scripts/check-placeholders.cjs",
+    "i18n:placeholders:strict": "node scripts/check-placeholders.cjs --strict",
+    "i18n:scan": "node scripts/scan-untranslated.cjs",
+    "verify": "npx tsc --noEmit && npm run i18n:check && npm run i18n:placeholders",
+    "env:check": "bash scripts/check-env.sh"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.8",

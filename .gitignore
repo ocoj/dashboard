@@ -62,6 +62,10 @@ scripts/i18n-patches/
 # scan-untranslated.cjs 的临时文件列表
 .scan-files
 
+# 本机 agent 补充说明（不提交）
+AGENTS.local.md
+CLAUDE.local.md
+
 # 内部文档（含凭据/IP，禁止同步 GitHub）
 internal/
 

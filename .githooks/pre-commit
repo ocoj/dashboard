@@ -15,9 +15,13 @@ RED='\033[0;31m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 HAS_ERROR=0
+TMP_LIST="$(mktemp)"
+trap 'rm -f "$TMP_LIST"' EXIT
+git diff --cached --name-only --diff-filter=A > "$TMP_LIST"
 
 # 检查新增的文件
-git diff --cached --name-only --diff-filter=A | while read -r file; do
+while IFS= read -r file; do
+  [ -n "$file" ] || continue
   # 规则 1: internal/ 下的文件不应该出现在暂存区
   case "$file" in
     internal/*)
@@ -46,10 +50,11 @@ git diff --cached --name-only --diff-filter=A | while read -r file; do
       fi
       ;;
   esac
-done
+done < "$TMP_LIST"
 
 # 检查 docs/ 下是否误放了含敏感关键词的文件
-git diff --cached --name-only --diff-filter=A | while read -r file; do
+while IFS= read -r file; do
+  [ -n "$file" ] || continue
   case "$file" in
     docs/*SESSION*|docs/*WORKFLOW*|docs/*TASK*|docs/*PROMPT*)
       echo "${RED}[ERROR]${NC} 检测到可能包含敏感信息的文件放到了 docs/ 目录:"
@@ -58,7 +63,23 @@ git diff --cached --name-only --diff-filter=A | while read -r file; do
       HAS_ERROR=1
       ;;
   esac
-done
+done < "$TMP_LIST"
+
+# 规则 4: 待提交内容包含 Token / 私钥特征时阻止提交
+if git diff --cached | grep -qE \
+  'gh[p]_[A-Za-z0-9]{20,}|github_[p]at_[A-Za-z0-9_]{20,}|x[-]access[-]token|-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
+  echo "${RED}[ERROR]${NC} 待提交内容疑似包含 Token 或私钥，禁止提交。"
+  HAS_ERROR=1
+fi
+
+# 规则 5: 修改了源码时运行 i18n 缺译检查
+if git diff --cached --name-only --diff-filter=ACMR | grep -qE '^src/'; then
+  echo "检查 i18n 缺译..."
+  if ! node scripts/check-i18n.cjs >/dev/null; then
+    echo "${RED}[ERROR]${NC} i18n 缺译检查未通过；请修复缺译或更新 scripts/i18n-exemptions.json。"
+    HAS_ERROR=1
+  fi
+fi
 
 if [ "$HAS_ERROR" = "1" ]; then
   exit 1
